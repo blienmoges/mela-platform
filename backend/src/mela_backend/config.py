@@ -9,6 +9,20 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parents[2]
 
 
+def _load_dotenv(path: Path) -> None:
+    """Read backend/.env (git-ignored) into the environment. Real environment variables win."""
+    if not path.exists():
+        return
+    for line in path.read_text().splitlines():
+        line = line.strip()
+        if line and not line.startswith("#") and "=" in line:
+            key, value = line.split("=", 1)
+            os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+
+
+_load_dotenv(BASE_DIR / ".env")
+
+
 def _env(name: str, default: str) -> str:
     return os.environ.get(name, default)
 
@@ -41,6 +55,9 @@ class Settings:
     scheduler_interval_seconds: int = int(_env("MELA_SCHEDULER_INTERVAL", "30"))
     ai_model: str = _env("MELA_AI_MODEL", "claude-opus-5-5")
     ai_enabled: bool = _env("MELA_AI_ENABLED", "true").lower() == "true"
+    # Groq (OpenAI-compatible API): used when no Anthropic key is configured.
+    groq_api_key: str = _env("GROQ_API_KEY", "")
+    groq_model: str = _env("MELA_GROQ_MODEL", "openai/gpt-oss-120b")
     max_upload_mb: int = int(_env("MELA_MAX_UPLOAD_MB", "25"))
     sms_provider: str = _env("MELA_SMS_PROVIDER", "log")  # "log" or "africastalking"
     at_username: str = _env("AT_USERNAME", "sandbox")

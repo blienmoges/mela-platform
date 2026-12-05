@@ -12,6 +12,7 @@ Nothing in the conversation is stored.
 """
 
 import json
+import os
 import logging
 import re
 from typing import Literal
@@ -166,6 +167,49 @@ def _fallback_reply(needs: list[str], risk: dict, suggestions: list[dict], langu
     return "\n\n".join(lines)
 
 
+def _ask_groq(messages: list[dict], context: dict) -> str | None:
+    """Groq's OpenAI-compatible chat API. Same system prompt, same redacted messages, nothing stored."""
+    import httpx
+
+    try:
+        r = httpx.post(
+            "https://api.groq.com/openai/v1/chat/completions",
+            headers={"Authorization": f"Bearer {settings.groq_api_key}"},
+            json={
+                "model": settings.groq_model,
+                "temperature": 0.3,
+                "max_tokens": 1200,
+                "messages": [
+                    {"role": "system", "content": SYSTEM_PROMPT},
+                    {"role": "system", "content": "DIRECTORY and GUIDES (JSON):\n" + json.dumps(context, ensure_ascii=False)},
+                    *messages,
+                ],
+            },
+            timeout=30.0,
+        )
+        r.raise_for_status()
+        text = (r.json()["choices"][0]["message"].get("content") or "").strip()
+    except Exception as e:  # any auth / network / API failure falls back to the deterministic answer
+        log.warning("Groq unavailable: %s", type(e).__name__)
+        return None
+    return text or None
+
+
+def _ask_ai(messages: list[dict], context: dict) -> tuple[str | None, str | None]:
+    """Claude when an Anthropic key is set, otherwise Groq when GROQ_API_KEY is set. Returns (reply, provider)."""
+    if not settings.ai_enabled:
+        return None, None
+    if os.environ.get("ANTHROPIC_API_KEY"):
+        reply = _ask_claude(messages, context)
+        if reply:
+            return reply, "claude"
+    if settings.groq_api_key:
+        reply = _ask_groq(messages, context)
+        if reply:
+            return reply, "groq"
+    return None, None
+
+
 def _ask_claude(messages: list[dict], context: dict) -> str | None:
     if not settings.ai_enabled:
         return None
@@ -223,8 +267,10 @@ def chat(req: ChatRequest):
         raise HTTPException(422, "The last message must be from the user")
     safe_messages[-1]["content"] = f"[language={req.language}; risk_signals={','.join(risk['signals']) or 'none'}]\n" + safe_messages[-1]["content"]
 
-    reply = _ask_claude(safe_messages, {"directory": directory, "guides": guides})
-    kb = None if reply else kb_answer(latest, req.language)
+    # Amharic: a reviewed answer beats machine-written Amharic, which can contain unsafe mistakes.
+    reviewed_am = kb_answer(latest, "am") if req.language == "am" else None
+    reply, _provider = (None, None) if reviewed_am else _ask_ai(safe_messages, {"directory": directory, "guides": guides})
+    kb = None if reply else (reviewed_am or kb_answer(latest, req.language))
     if kb:
         needs = kb["needs"] + [n for n in needs if n not in kb["needs"]]
     with db.tx() as conn:

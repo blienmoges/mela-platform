@@ -39,6 +39,8 @@ export type Referral = {
   /** 0 recorded · 1 accepted · 2 appointment being arranged · 3 follow-up */
   stage: number;
   stageAt: number[];
+  /** When a helper at the institution first opened it (she always sees this). */
+  openedAt?: number;
   withdrawnAt?: number;
   withdrawReason?: string;
   /** Her answer to "Did you get the help you needed?" */
@@ -149,6 +151,7 @@ function toReferral(me: ApiMe, v: ApiView, token: string): Referral {
     createdAt: ms(v.created_at),
     stage: STAGE[v.status] ?? 0,
     stageAt: v.progress.map((p) => ms(p.at)).filter(Boolean),
+    openedAt: ms(v.timeline.find((e) => e.event === "opened")?.at) || undefined,
     withdrawnAt: withdrawn ? ms(withdrawn.at) : undefined,
     withdrawReason: v.withdraw_reason ?? undefined,
     outcome: v.outcome ?? undefined,

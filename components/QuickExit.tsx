@@ -1,11 +1,11 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { quickExit } from "@/lib/disguise";
+import { isStaffPath, quickExit } from "@/lib/disguise";
 
 /** Always-visible Quick Exit. Also: press Esc three times anywhere. */
 export function QuickExit() {
-  if (usePathname().startsWith("/admin")) return null;
+  if (isStaffPath(usePathname())) return null;
   return (
     <button
       type="button"

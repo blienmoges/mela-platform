@@ -124,12 +124,22 @@ function Overview({ r }: { r: Referral }) {
             <p className="mt-2 text-[12px] text-muted">{instName(r)}</p>
             <Link href={`/support/${r.institution}`} className="mt-3 inline-block text-[12px] font-medium text-plum-800 hover:underline">View centre information →</Link>
           </section>
-          {!r.demo && r.stage < 3 && (
+          {r.apiId && r.stage < 3 && (
             <section className="rounded-2xl border border-dashed border-amber-300 bg-amber-50 p-5">
-              <h2 className="text-[13px] font-semibold text-amber-900">Preview tools</h2>
-              <p className="mt-1 text-[12px] text-amber-900/80">No real centre is connected. Simulate the centre&apos;s next update to see how tracking works.</p>
-              <button onClick={() => simulateNext(r.ref)} className="mt-3 inline-flex items-center gap-1.5 rounded-md border border-amber-400 bg-white px-3 py-2 text-[12px] font-medium text-amber-900 hover:bg-amber-100">
-                <Sparkle width={13} height={13} /> Simulate next centre update
+              <h2 className="text-[13px] font-semibold text-amber-900">Demo: the helper&apos;s side</h2>
+              <p className="mt-1 text-[12px] text-amber-900/80">
+                {`Your referral is in ${instName(r)}'s Helper Portal. Open it as their staff, reply or change the status, and watch this page update.`}
+              </p>
+              <a
+                href={`/helpers?institution=${encodeURIComponent(r.institution)}&case=${encodeURIComponent(r.apiId)}`}
+                target="_blank"
+                rel="noopener"
+                className="mt-3 inline-flex items-center gap-1.5 rounded-md border border-amber-400 bg-white px-3 py-2 text-[12px] font-medium text-amber-900 hover:bg-amber-100"
+              >
+                Open in the Helper Portal →
+              </a>
+              <button onClick={() => simulateNext(r.ref)} className="mt-2 flex items-center gap-1.5 text-[11px] text-amber-900/80 hover:underline">
+                <Sparkle width={12} height={12} /> Or let Mela simulate the next update
               </button>
             </section>
           )}

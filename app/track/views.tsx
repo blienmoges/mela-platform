@@ -96,7 +96,7 @@ function Updates({ r }: { r: Referral }) {
       <p className="mt-4 font-mono text-[11px] text-muted">{r.ref} • {instName(r)}</p>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-bold tracking-tight">Private Follow-up &amp; Structured Updates</h1>
-        <span className="rounded-full bg-amber-100 px-3 py-1 text-[11px] text-amber-800">Preview Mode • No external notifications sent</span>
+        <span className="rounded-full bg-lilac-200 px-3 py-1 text-[11px] text-plum-800">Only you and the centre see these messages • No SMS or calls are sent</span>
       </div>
       <section className={`${card} mt-6`}>
         <div className="flex items-center justify-between border-b border-lilac-200 pb-3">

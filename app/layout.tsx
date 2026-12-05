@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Geist, Noto_Sans_Ethiopic } from "next/font/google";
 import "./globals.css";
 import { ReferralProvider } from "@/lib/referrals";
@@ -40,7 +41,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 <AdminProvider>
                   <DisguiseGate>
                     {children}
-                    <QuickExit />
+                    <Suspense fallback={null}>
+                      <QuickExit />
+                    </Suspense>
                   </DisguiseGate>
                 </AdminProvider>
               </ReportProvider>

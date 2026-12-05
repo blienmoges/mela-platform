@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CheckCircle, Copy, Key } from "@/components/icons";
 import { getInstitution } from "@/lib/institutions";
 import { shortSupport } from "@/lib/report";
@@ -9,8 +9,15 @@ import { useReferrals } from "@/lib/referrals";
 import { btn } from "../ui";
 
 export function Confirmation() {
-  const { lastCreated: referral, open } = useReferrals();
+  const { lastCreated: referral, open, refresh } = useReferrals();
   const [copied, setCopied] = useState(false);
+  const token = referral?.token;
+  // Live receipt: show when a helper opens or accepts it, without reloading.
+  useEffect(() => {
+    if (!token) return;
+    const t = setInterval(() => refresh(token).catch(() => undefined), 5000);
+    return () => clearInterval(t);
+  }, [token, refresh]);
 
   if (!referral) {
     return (
@@ -42,6 +49,7 @@ export function Confirmation() {
   }
 
   const inst = getInstitution(referral.institution);
+  const done = referral.stage > 0 ? 4 : referral.openedAt ? 3 : 2;
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(referral.token);
@@ -86,9 +94,31 @@ export function Confirmation() {
           </div>
           <div>
             <dt className="text-[11px] text-muted">Referral Status</dt>
-            <dd className="mt-1"><span className="rounded-full bg-lilac-200 px-2.5 py-0.5 text-[11px] font-medium text-plum-800">Sent securely</span></dd>
+            <dd className="mt-1"><span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-medium text-emerald-800">Delivered</span></dd>
           </div>
         </dl>
+
+        <div className="mt-5 rounded-xl border border-emerald-200 bg-emerald-50 p-4">
+          <p className="text-[13px] font-semibold text-emerald-900">{`Delivered to ${inst?.name ?? referral.institution}`}</p>
+          <p className="mt-1 text-[12px] text-emerald-900/80">
+            It is now in their secure Mela inbox, which only their trained staff can open. When a helper opens it, accepts it or replies, you will see it in Track My Referral.
+          </p>
+          <ol className="mt-3 grid gap-2 text-[12px] sm:grid-cols-4">
+            {["Sent by you", "In their inbox", "Opened by a helper", "Help arranged"].map((s, i) => (
+              <li key={s} className={`rounded-md px-2.5 py-1.5 ${i < done ? "bg-emerald-600 font-medium text-white" : "bg-white text-muted"}`}>{i < done ? "✓ " : ""}{s}</li>
+            ))}
+          </ol>
+          {referral.apiId && (
+            <a
+              href={`/helpers?institution=${encodeURIComponent(referral.institution)}&case=${encodeURIComponent(referral.apiId)}`}
+              target="_blank"
+              rel="noopener"
+              className="mt-3 inline-block text-[12px] font-medium text-emerald-900 underline"
+            >
+              Demo: see it arrive in the helper&apos;s inbox →
+            </a>
+          )}
+        </div>
 
         <div className="mt-5 flex flex-wrap gap-3">
           <Link href="/track/status" onClick={() => open(referral.ref)} className={btn.primary}><Key width={14} height={14} /> Track My Referral</Link>

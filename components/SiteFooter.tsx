@@ -49,6 +49,8 @@ const columns = [
       ["About Mela", "/resources"],
       ["Resources", "/resources"],
       ["Language (EN / አማ)", "/language"],
+      ["For helpers & institutions", "/helpers"],
+      ["Join as a partner", "/partners"],
     ],
   },
 ];

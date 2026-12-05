@@ -7,6 +7,13 @@ import { answer, isAmharic, suggested, topics, type KbLink } from "@/lib/knowled
 import { api } from "@/lib/api";
 import { useLanguage } from "@/lib/i18n";
 
+/** Show **bold** from AI replies as bold text; everything else stays plain (no HTML is injected). */
+function renderBold(text: string) {
+  return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
+    part.startsWith("**") && part.endsWith("**") ? <strong key={i}>{part.slice(2, -2)}</strong> : part.replace(/^\* /gm, "• "),
+  );
+}
+
 type ChatReply = {
   reply: string;
   source: "ai" | "knowledge_base" | "directory";
@@ -117,7 +124,7 @@ export function Navigator() {
                 <li key={m.id} className={m.role === "user" ? "flex justify-end" : "flex"}>
                   <div className={m.role === "user" ? "max-w-[80%] rounded-2xl rounded-br-sm bg-plum-800 px-4 py-2.5 text-[14px] text-white" : "max-w-[85%] rounded-2xl rounded-bl-sm border border-lilac-200 bg-lilac-50 px-4 py-3 text-[14px] leading-relaxed"}>
                     {m.note && <p className="mb-2 rounded-md bg-amber-50 px-2.5 py-1.5 text-[11px] text-amber-900">{m.note}</p>}
-                    <span className="whitespace-pre-line">{m.text}</span>
+                    <span className="whitespace-pre-line">{m.role === "ai" ? renderBold(m.text) : m.text}</span>
                     {m.links && (
                       <div className="mt-3 flex flex-wrap gap-2">
                         {m.links.map((l) => (

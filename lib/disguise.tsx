@@ -18,6 +18,9 @@ const SETTINGS_KEY = "rb-settings"; // neutral name: "recipe box settings"
 const SESSION_KEY = "rb-s";
 export const EXIT_URL = "https://www.bbc.com/amharic";
 
+/** Staff areas (admin console, helper portal) are never disguised and have no Quick Exit. */
+export const isStaffPath = (path: string) => path.startsWith("/admin") || path.startsWith("/helpers");
+
 type Settings = { v: 1; salt: string; pin: string; decoy?: string };
 export type CoverState = "pending" | "off" | "locked" | "unlocked";
 
@@ -118,4 +121,4 @@ export function useDisguise() {
  * Runs before the page paints: if disguise is on and this tab is not unlocked, hide Mela and show
  * the recipe-site title, so nothing about Mela appears even for a moment. Admin pages are exempt.
  */
-export const DISGUISE_BOOT_SCRIPT = `try{if(localStorage.getItem("${SETTINGS_KEY}")&&sessionStorage.getItem("${SESSION_KEY}")!=="1"&&location.pathname.indexOf("/admin")!==0){document.documentElement.setAttribute("data-cover","");document.title="Enat's Kitchen — Ethiopian home recipes"}}catch(e){}`;
+export const DISGUISE_BOOT_SCRIPT = `try{if(localStorage.getItem("${SETTINGS_KEY}")&&sessionStorage.getItem("${SESSION_KEY}")!=="1"&&location.pathname.indexOf("/admin")!==0&&location.pathname.indexOf("/helpers")!==0){document.documentElement.setAttribute("data-cover","");document.title="Enat's Kitchen — Ethiopian home recipes"}}catch(e){}`;

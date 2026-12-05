@@ -13,7 +13,7 @@ import { AccessStateCard } from "./states";
 
 export function statusLabel(r: Referral) {
   if (r.withdrawnAt) return "Withdrawn";
-  if (r.stage === 0) return r.kind === "report" ? "Awaiting transmission (Preview)" : "Assistance Request Recorded";
+  if (r.stage === 0) return r.openedAt ? "Opened by the centre" : "Delivered: waiting for the centre to open it";
   if (r.stage === 1) return "Accepted by the centre";
   if (r.stage === 2) return r.appointment?.confirmed ? "Appointment confirmed" : "Appointment being arranged";
   return "Follow-up and next services";
