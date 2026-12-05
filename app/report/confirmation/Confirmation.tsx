@@ -1,0 +1,85 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { CheckCircle, Copy, Key } from "@/components/icons";
+import { getInstitution } from "@/lib/institutions";
+import { shortSupport } from "@/lib/report";
+import { useReferrals } from "@/lib/referrals";
+import { btn } from "../ui";
+
+export function Confirmation() {
+  const { lastCreated: referral, open } = useReferrals();
+  const [copied, setCopied] = useState(false);
+
+  if (!referral) {
+    return (
+      <div className="mx-auto max-w-2xl px-6 py-16 text-center">
+        <h1 className="text-2xl font-bold">No referral in this session</h1>
+        <p className="mt-2 text-sm text-muted">Mela does not save referrals on your device. Start a report, or track an existing referral with your token.</p>
+        <div className="mt-6 flex justify-center gap-3">
+          <Link href="/report" className={btn.primary}>Report an Incident</Link>
+          <Link href="/track" className={btn.secondary}>Track Referral</Link>
+        </div>
+      </div>
+    );
+  }
+
+  const inst = getInstitution(referral.institution);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(referral.token);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  return (
+    <div className="mx-auto max-w-3xl px-6 py-12">
+      <section className="rounded-2xl border border-lilac-200 bg-white p-7">
+        <div className="flex items-start gap-3">
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-emerald-50 text-emerald-700"><CheckCircle width={20} height={20} /></span>
+          <div>
+            <p className="text-[11px] text-muted">Request Reference: {referral.ref}</p>
+            <h1 className="text-2xl font-bold tracking-tight">Referral Confirmation</h1>
+            <p className="text-[12px] text-muted">Recorded in Mela&apos;s application preview. This request has not been transmitted to the named institution.</p>
+          </div>
+        </div>
+
+        <div className="mt-6 rounded-xl border border-lilac-300 bg-lilac-200 p-5">
+          <p className="text-[10px] font-semibold uppercase tracking-wide text-plum-900/70">Private referral access token</p>
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
+            <p className="font-mono text-2xl font-semibold tracking-[0.15em] text-plum-950">{referral.token}</p>
+            <button onClick={copy} className="inline-flex items-center gap-1.5 rounded-md border border-lilac-300 bg-white px-3 py-1.5 text-[12px] font-medium hover:border-plum-600">
+              <Copy width={13} height={13} /> {copied ? "Copied" : "Copy Token"}
+            </button>
+          </div>
+          <p className="mt-2 text-[12px] text-plum-900/80">Keep this token private when safe to do so. Mela does not automatically save, email, or text this token.</p>
+        </div>
+
+        <dl className="mt-6 grid gap-4 border-y border-lilac-200 py-4 sm:grid-cols-3">
+          <div>
+            <dt className="text-[11px] text-muted">Receiving Institution</dt>
+            <dd className="mt-0.5 text-[13px] font-semibold">{inst?.name ?? referral.institution}</dd>
+          </div>
+          <div>
+            <dt className="text-[11px] text-muted">Requested Assistance</dt>
+            <dd className="mt-0.5 text-[13px] font-semibold">{referral.supports.map((s) => shortSupport[s]).join(", ") || "General support"}</dd>
+          </div>
+          <div>
+            <dt className="text-[11px] text-muted">Referral Status</dt>
+            <dd className="mt-1"><span className="rounded-full bg-lilac-200 px-2.5 py-0.5 text-[11px] font-medium text-plum-800">Recorded in Preview</span></dd>
+          </div>
+        </dl>
+
+        <div className="mt-5 flex flex-wrap gap-3">
+          <Link href="/track/status" onClick={() => open(referral.ref)} className={btn.primary}><Key width={14} height={14} /> Track My Referral</Link>
+          <Link href="/support" className={btn.soft}>Explore Additional Support</Link>
+          <Link href="/" className={btn.secondary}>Return Home</Link>
+        </div>
+      </section>
+    </div>
+  );
+}
