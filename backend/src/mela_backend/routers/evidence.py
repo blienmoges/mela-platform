@@ -94,3 +94,29 @@ def check(body: dict):
     return {"sha256": digest, "recorded": bool(rows), "entries": [dict(r) for r in rows], "chain_valid": chain["valid"],
             "note": "Only fingerprints are public. No file, no case, no person is identifiable from the ledger."}
 
+
+
+@router.get("/ledger/proof/{sha256}", summary="Public: proof that a file existed, unchanged, at a time (for courts / lawyers)")
+def proof(sha256: str):
+    """Everything a court needs to check one fingerprint without trusting Mela's word: when it was
+    recorded, its place in the chain (the entry before and after), and whether the whole chain still
+    recomputes. Only fingerprints are public: no file, case or person can be identified from them."""
+    digest = sha256.strip().lower()
+    if len(digest) != 64 or any(ch not in "0123456789abcdef" for ch in digest):
+        raise HTTPException(422, "A SHA-256 fingerprint is 64 hexadecimal characters")
+    with db.tx() as conn:
+        row = conn.execute("SELECT * FROM ledger WHERE evidence_sha256=? ORDER BY seq LIMIT 1", (digest,)).fetchone()
+        chain = ledger_verify(conn)
+        total = conn.execute("SELECT COUNT(*) AS n FROM ledger").fetchone()["n"]
+        if not row:
+            return {"sha256": digest, "recorded": False, "chain": {**chain, "total": total}}
+        nxt = conn.execute("SELECT entry_hash FROM ledger WHERE seq>? ORDER BY seq LIMIT 1", (row["seq"],)).fetchone()
+    return {
+        "sha256": digest,
+        "recorded": True,
+        "recorded_at": row["recorded_at"],
+        "entry": {"seq": row["seq"], "prev_hash": row["prev_hash"], "entry_hash": row["entry_hash"],
+                  "next_hash": nxt["entry_hash"] if nxt else None,
+                  "formula": "entry_hash = SHA-256(prev_hash | file_sha256 | recorded_at)"},
+        "chain": {**chain, "total": total},
+    }

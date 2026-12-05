@@ -29,6 +29,16 @@ export function helperApi<T>(s: HelperSession, path: string, opts: { method?: st
   return api<T>(`/provider${path}`, { method: opts.method, json: opts.json, headers });
 }
 
+/** Download an attachment she authorized, decrypted with the institution's key. */
+export async function helperAttachment(s: HelperSession, referralId: string, evidenceId: string) {
+  const res = await fetch(`/api/v1/provider/referrals/${referralId}/attachments/${evidenceId}`, {
+    headers: { "X-Institution-Id": s.institutionId, "X-Institution-Secret": s.secret, "X-Institution-Private-Key": s.privateKey },
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error(String(res.status));
+  return res.blob();
+}
+
 export type InboxItem = {
   referral_id: string;
   reference: string;
@@ -44,7 +54,7 @@ export type InboxItem = {
 export type OpenedReferral = {
   referral_id: string;
   safety_alert: string | null;
-  shared_by_survivor: Record<string, unknown> & { attachments?: { filename?: string }[] };
+  shared_by_survivor: Record<string, unknown> & { attachments?: { evidence_id: string; mime?: string; filename?: string }[] };
   handling_rules: string[];
 };
 

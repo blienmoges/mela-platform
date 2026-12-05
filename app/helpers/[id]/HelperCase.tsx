@@ -5,10 +5,11 @@ import { useParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { btn, card } from "@/components/ui";
 import {
-  clearSession, fieldLabels, helperApi, loadSession, showValue, statusLabels,
+  clearSession, fieldLabels, helperApi, helperAttachment, loadSession, showValue, statusLabels,
   type HelperSession, type InboxItem, type OpenedReferral, type ThreadItem,
 } from "@/lib/helpers";
 import { HelperShell } from "../HelperShell";
+import { ethTime, fetchProof, sha256File } from "@/lib/proof";
 
 const field = "mt-1.5 w-full rounded-md border border-lilac-200 bg-lilac-50 px-3 py-2 text-[13px] focus:border-plum-600 focus:outline-none";
 const fmt = (iso: string) => new Date(iso).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
@@ -133,7 +134,9 @@ function Case({ session, id }: { session: HelperSession; id: string }) {
               {files.length > 0 && (
                 <div>
                   <dt className="text-[11px] text-muted">Attachments</dt>
-                  <dd className="text-[13px] font-medium">{files.map((f) => f.filename ?? "file").join(", ")}</dd>
+                  <dd className="mt-1 space-y-2">
+                    {files.map((f, i) => <AttachmentProof key={f.evidence_id} session={session} referralId={opened.referral_id} file={f} n={i + 1} />)}
+                  </dd>
                 </div>
               )}
             </dl>
@@ -195,6 +198,43 @@ function Case({ session, id }: { session: HelperSession; id: string }) {
           </section>
         </aside>
       </div>
+    </div>
+  );
+}
+
+/** Open an attachment and prove, on this device, that it is exactly the file she recorded. */
+function AttachmentProof({ session, referralId, file, n }: { session: HelperSession; referralId: string; file: { evidence_id: string; mime?: string; filename?: string }; n: number }) {
+  const [state, setState] = useState<{ url?: string; verdict?: string; ok?: boolean; busy?: boolean }>({});
+  const open = async () => {
+    setState({ busy: true });
+    try {
+      const blob = await helperAttachment(session, referralId, file.evidence_id);
+      const proof = await fetchProof(await sha256File(blob));
+      const ok = proof.recorded && proof.chain.valid;
+      setState({
+        url: URL.createObjectURL(blob),
+        ok,
+        verdict: ok && proof.recorded_at ? `Unaltered since ${ethTime(proof.recorded_at)} • ledger record #${proof.entry?.seq}` : "Does not match the recorded fingerprint",
+      });
+    } catch {
+      setState({ verdict: "This attachment could not be opened.", ok: false });
+    }
+  };
+  const label = file.filename ?? `${file.mime?.startsWith("audio") ? "Voice note" : file.mime?.startsWith("video") ? "Video" : file.mime?.startsWith("image") ? "Photo" : "File"} ${n}`;
+  return (
+    <div className="rounded-lg border border-lilac-200 bg-lilac-50 p-3 text-[12px]">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="font-medium">{label}</span>
+        {!state.url && (
+          <button onClick={open} disabled={state.busy} className="rounded-md border border-lilac-300 bg-white px-3 py-1 font-medium hover:border-plum-600">
+            {state.busy ? "Opening…" : "Open and verify"}
+          </button>
+        )}
+        {state.url && <a href={state.url} target="_blank" rel="noopener" className="font-medium text-plum-800 underline">View file</a>}
+      </div>
+      {state.verdict && (
+        <p className={`mt-2 font-semibold ${state.ok ? "text-emerald-800" : "text-red-700"}`}>{state.ok ? "✓ " : "✗ "}{state.verdict}</p>
+      )}
     </div>
   );
 }

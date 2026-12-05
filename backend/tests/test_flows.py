@@ -296,3 +296,21 @@ def test_every_directory_institution_can_receive_referrals():
     listed = json.loads((Path(__file__).parents[1] / "src/mela_backend/regional_institutions.json").read_text())
     known = {i["id"] for i in INSTITUTIONS}
     assert [i["id"] for i in listed if i["id"] not in known] == []
+
+
+def test_ledger_proof_for_report_attachment(client):
+    import hashlib
+    import json
+
+    data = b"\x89PNG fake screenshot bytes"
+    r = client.post("/api/v1/reports", data={"report": json.dumps({"incident_types": ["online"], "needs": ["legal"]})},
+                    files=[("files", ("shot.png", data, "image/png"))])
+    assert r.status_code == 201
+    digest = hashlib.sha256(data).hexdigest()
+    p = client.get(f"/api/v1/ledger/proof/{digest}").json()
+    assert p["recorded"] and p["chain"]["valid"]
+    e = p["entry"]
+    assert e["entry_hash"] == hashlib.sha256(f"{e['prev_hash']}|{digest}|{p['recorded_at']}".encode()).hexdigest()
+    tampered = hashlib.sha256(data + b"!").hexdigest()
+    assert client.get(f"/api/v1/ledger/proof/{tampered}").json()["recorded"] is False
+    assert client.get("/api/v1/ledger/proof/not-a-hash").status_code == 422

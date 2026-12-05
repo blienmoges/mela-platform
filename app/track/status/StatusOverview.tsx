@@ -116,6 +116,7 @@ function Overview({ r }: { r: Referral }) {
               <li><Link href="/track/updates" className="hover:underline">Provider follow-up &amp; updates →</Link></li>
               <li><Link href="/track/appointment" className="hover:underline">Appointment &amp; next steps →</Link></li>
               <li><Link href="/track/requests" className="hover:underline">All requests from this session →</Link></li>
+              <li><Link href="/track/proof" className="hover:underline">Court-ready proof for your files →</Link></li>
             </ul>
           </section>
           <DangerWord r={r} />

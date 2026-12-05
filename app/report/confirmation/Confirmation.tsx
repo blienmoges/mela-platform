@@ -120,6 +120,15 @@ export function Confirmation() {
           )}
         </div>
 
+        {referral.scope.files.length > 0 && (
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-plum-800/20 bg-lilac-100 p-4">
+            <p className="text-[12px] text-plum-900">
+              <strong>{`Your ${referral.scope.files.length === 1 ? "file is" : "files are"} now court-ready.`}</strong> Each one was sealed into a tamper-proof record the moment you sent it. A lawyer or court can check it is real and unchanged, without you having to prove anything.
+            </p>
+            <Link href="/track/proof" onClick={() => open(referral.ref)} className={btn.soft}>See your proof certificates</Link>
+          </div>
+        )}
+
         <div className="mt-5 flex flex-wrap gap-3">
           <Link href="/track/status" onClick={() => open(referral.ref)} className={btn.primary}><Key width={14} height={14} /> Track My Referral</Link>
           <Link href="/support" className={btn.soft}>Explore Additional Support</Link>

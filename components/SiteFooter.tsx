@@ -50,6 +50,7 @@ const columns = [
       ["Resources", "/resources"],
       ["Language (EN / አማ)", "/language"],
       ["For helpers & institutions", "/helpers"],
+      ["Verify evidence (courts & lawyers)", "/verify"],
       ["Join as a partner", "/partners"],
     ],
   },

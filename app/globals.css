@@ -37,3 +37,10 @@ html[lang="am"] body { line-height: 1.65; }
 
 /* Disguise mode: while locked, Mela itself is never displayed, only the recipe-site cover. */
 html[data-cover] .mela-app { display: none !important; }
+
+/* Printing proof certificates: only the certificates, nothing that names Mela's other pages. */
+@media print {
+  body:has(#proof-print) * { visibility: hidden; }
+  body:has(#proof-print) #proof-print, body:has(#proof-print) #proof-print * { visibility: visible; }
+  body:has(#proof-print) #proof-print { position: absolute; inset: 0 auto auto 0; width: 100%; }
+}
