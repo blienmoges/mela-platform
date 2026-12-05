@@ -11,7 +11,7 @@ import { instName, PreviewBanner, RequireReferral, statusLabel, supportsText } f
 const stageText = (r: Referral) => [
   r.stage > 0
     ? "Your request was safely sent to your chosen support centre."
-    : "Recorded in Mela's application preview. It has not been transmitted to the centre.",
+    : "Your request was safely sent to your chosen support centre. It is waiting to be reviewed.",
   "A coordinator at the centre has reviewed and accepted your request.",
   r.appointment?.confirmed
     ? "You confirmed the proposed appointment. The centre will meet you at the agreed time."

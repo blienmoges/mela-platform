@@ -100,7 +100,7 @@ export function GuidedReport() {
 
           {step === 0 && (
             <div className="mt-5">
-              <Notice>Application Preview: Institutional submissions and status updates are not connected to live services.</Notice>
+              <Notice>Pilot: your report is encrypted on submission and only the institution you choose can open it. Partner institutions are being onboarded.</Notice>
               <div className="mt-6">
                 <PageTitle title="Tell us what kind of support you may need." text="Answering these questions is completely voluntary. You do not need to know the exact legal terms, and you may select more than one option or skip this step." />
               </div>
@@ -269,7 +269,7 @@ export function GuidedReport() {
 
           {step === 6 && inst && (
             <div className="mt-5">
-              <Notice>Application Preview: This referral is recorded locally in Mela&apos;s preview environment and is not transmitted to live institutional systems.</Notice>
+              <Notice>Your referral is encrypted and sealed so that only the institution you choose can open it. You can withdraw it anytime.</Notice>
               <div className="mt-6">
                 <PageTitle title="Informed Consent" text="Consent is specific to the receiving institution and the exact scope below. Changing the institution or information-sharing scope requires renewed consent." />
               </div>

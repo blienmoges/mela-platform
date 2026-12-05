@@ -192,7 +192,7 @@ function InfoRequest({ r }: { r: Referral }) {
             <p className="mt-2 rounded-xl border border-lilac-200 bg-lilac-50 p-4 text-[13px]">&ldquo;{response.trim()}&rdquo;</p>
             <label className="mt-4 flex items-start gap-3 rounded-xl border border-lilac-200 bg-lilac-50 p-4 text-[13px]">
               <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 h-4 w-4 accent-plum-800" />
-              I authorize sharing this response with {name} in this application preview.
+              I authorize sharing this response with {name}.
             </label>
             <div className="mt-4 flex flex-wrap justify-between gap-3 border-t border-lilac-200 pt-4">
               <button onClick={() => setReviewing(false)} className={btn.secondary}>Edit Response</button>
@@ -263,7 +263,7 @@ function Appointment({ r }: { r: Referral }) {
             <div><dt className="text-[11px] text-muted">Appointment Type</dt><dd className="font-semibold">{a.type}</dd></div>
             <div><dt className="text-[11px] text-muted">Proposed Date &amp; Time</dt><dd className="text-[13px]">{a.proposed} {a.confirmed ? <span className="font-medium text-emerald-700">(confirmed)</span> : "(awaiting your confirmation)"}</dd></div>
             <div><dt className="text-[11px] text-muted">Location &amp; Arrival</dt><dd className="text-[13px]">{a.location} (shelter addresses are never shown publicly)</dd></div>
-            <div><dt className="text-[11px] text-muted">Centre Desk Phone &amp; Hours</dt><dd className="text-[13px]">Shared by the centre once connected • Not available in this preview</dd></div>
+            <div><dt className="text-[11px] text-muted">Centre Desk Phone &amp; Hours</dt><dd className="text-[13px]">Shared by the centre with your appointment</dd></div>
             <div><dt className="text-[11px] text-muted">Before Attending</dt><dd className="text-[13px]">No identity document or police report is required to seek initial healthcare guidance.</dd></div>
           </dl>
         ) : (

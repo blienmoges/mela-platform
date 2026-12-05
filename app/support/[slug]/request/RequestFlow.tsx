@@ -5,6 +5,7 @@ import { useState } from "react";
 import { ArrowLeft, ArrowRight, CheckCircle, ChevronDown, Shield } from "@/components/icons";
 import type { Institution, SupportId } from "@/lib/institutions";
 import { useReferrals, type Referral } from "@/lib/referrals";
+import { regionToApi, supportsToApi } from "@/lib/api";
 
 const services = [
   "Legal assistance",
@@ -61,18 +62,30 @@ export function RequestFlow({ inst }: { inst: Inst }) {
   const [note, setNote] = useState("");
   const [consent, setConsent] = useState(false);
   const [created, setCreated] = useState<Referral | null>(null);
-  const { create, open } = useReferrals();
+  const { create, open, lastCreated } = useReferrals();
+  // The store replaces the placeholder with the real referral once the backend confirms it.
+  const createdLive = created ? (lastCreated ?? created) : null;
 
   const langShort = language.replace(/ \(.*\)/, "");
 
-  if (step === "done" && created) {
+  if (step === "done" && createdLive && (createdLive.pending || createdLive.error)) {
+    return (
+      <div className={`${card} mx-auto max-w-2xl text-center`}>
+        <h1 className="mt-1 text-2xl font-bold">{createdLive.error ? "Your request was not sent" : "Sending your request securely…"}</h1>
+        <p className="mt-2 text-sm text-muted">{createdLive.error ?? "Sealing your request for the institution you chose."}</p>
+      </div>
+    );
+  }
+
+  if (step === "done" && createdLive) {
+    const created = createdLive;
     return (
       <div className={`${card} mx-auto max-w-2xl text-center`}>
         <CheckCircle width={36} height={36} className="mx-auto text-plum-700" />
         <p className="mt-3 text-[11px] text-muted">Request Reference: {created.ref}</p>
         <h1 className="mt-1 text-2xl font-bold">Assistance request recorded</h1>
         <p className="mt-2 text-sm text-muted">
-          Recorded in Mela&apos;s application preview. Nothing was transmitted to {inst.name}. Use this private access code to check
+          Sent securely to {inst.name}. Only they can open it. Use this private access code to check
           your request in Track Referral.
         </p>
         <p className="mx-auto mt-5 w-fit rounded-lg bg-lilac-100 px-5 py-3 font-mono text-lg tracking-widest text-plum-900">{created.token}</p>
@@ -126,7 +139,7 @@ export function RequestFlow({ inst }: { inst: Inst }) {
           </div>
           <label className="mt-4 flex items-start gap-3 rounded-lg border border-lilac-200 bg-lilac-50 p-4 text-[13px]">
             <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 h-4 w-4 accent-plum-800" />
-            I agree to share this limited support request with {inst.name} in this application preview.
+            I agree to share this limited support request with {inst.name}.
           </label>
         </section>
 
@@ -151,6 +164,17 @@ export function RequestFlow({ inst }: { inst: Inst }) {
                     purpose: `${service} (${langShort}) — no incident details`,
                   },
                   contact: { method: contact.trim() ? "Safe contact provided" : "Messages in Track My Request", phone: contact.trim(), time: "Anytime" },
+                  submission: {
+                    type: "assistance",
+                    body: {
+                      category: supportsToApi([supportFor[service]])[0],
+                      institution_id: inst.slug,
+                      region: regionToApi(region),
+                      preferred_language: langShort.startsWith("Amharic") ? "am" : langShort.startsWith("Afaan") ? "om" : langShort.startsWith("Tigr") ? "ti" : langShort.startsWith("Soma") ? "so" : "en",
+                      safe_contact: contact.trim() || null,
+                      note: note.trim() || null,
+                    },
+                  },
                 }),
               );
               setStep("done");

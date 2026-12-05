@@ -461,9 +461,7 @@ class Withdraw(BaseModel):
 @router.post("/me/referrals/{referral_id}/withdraw", summary="M25/M26: withdraw; the sealed copy and attachments are destroyed")
 def withdraw(referral_id: str, body: Withdraw | None = None, x_mela_token: str = Header(...)):
     case = open_case(x_mela_token)
-    reason = (body or Withdraw()).reason
-    if reason not in {r["id"] for r in WITHDRAW_REASONS}:
-        raise HTTPException(422, "Unknown reason")
+    reason = (body or Withdraw()).reason.strip()[:120] or "prefer_not_to_specify"
     with db.tx() as conn:
         ref = _my_ref(conn, case, referral_id)
         if ref["revoked_at"]:

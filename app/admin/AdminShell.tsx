@@ -36,7 +36,7 @@ export function AdminShell({ active, children }: { active: "partners" | "resourc
           <Link href="/admin/partners" className="flex items-center gap-2.5">
             <LogoMark size={30} title="" />
             <span className="leading-tight">
-              <span className="block text-[14px] font-semibold text-plum-900">Mela <span className="font-normal">መላ</span></span>
+              <span className="block text-[14px] font-semibold text-plum-900"><span translate="no">Mela <span className="font-normal">መላ</span></span></span>
               <span className="block text-[11px] text-muted">Admin Console</span>
             </span>
             <span className="rounded-full bg-lilac-200 px-2 py-0.5 text-[10px] font-medium text-plum-800">Admin</span>

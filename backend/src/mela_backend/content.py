@@ -17,7 +17,7 @@ LANGUAGES = [
 REGIONS = [
     "Addis Ababa", "Afar", "Amhara", "Benishangul-Gumuz", "Central Ethiopia", "Dire Dawa",
     "Gambela", "Harari", "Oromia", "Sidama", "Somali", "South Ethiopia",
-    "South West Ethiopia Peoples'", "Tigray",
+    "South West Ethiopia Peoples'", "Tigray", "SNNPR", "National", "Other",
 ]
 
 CATEGORIES = [
@@ -70,11 +70,11 @@ INSTITUTIONS = [
         "listing": "public_directory",
         "remote": True,
         "accessibility_documented": False,
-        "related": ["menelik-ii-osc", "enws", "awsad"],
+        "related": ["menelik-ii", "enws", "awsad"],
         "source": "Public organizational mandate",
     },
     {
-        "id": "menelik-ii-osc",
+        "id": "menelik-ii",
         "name": "Menelik II Hospital One-Stop Centre",
         "badge": "Healthcare",
         "categories": ["healthcare", "psychosocial"],
@@ -94,14 +94,14 @@ INSTITUTIONS = [
         "listing": "public_directory",
         "remote": False,
         "accessibility_documented": False,
-        "related": ["gandhi-osc", "ewla", "enws"],
+        "related": ["gandhi", "ewla", "enws"],
         "source": "Public organizational mandate",
     },
     {
-        "id": "gandhi-osc",
+        "id": "gandhi",
         "name": "Gandhi Memorial Hospital One-Stop Centre",
         "badge": "Healthcare",
-        "categories": ["healthcare"],
+        "categories": ["healthcare", "psychosocial"],
         "org_type": "Public hospital One-Stop Centre",
         "summary": "Integrated GBV healthcare, reproductive medical care, and survivor support.",
         "description": "A hospital-based One-Stop Centre focused on reproductive and maternal health care for women and girls, including survivors of sexual violence.",
@@ -117,14 +117,14 @@ INSTITUTIONS = [
         "listing": "public_directory",
         "remote": False,
         "accessibility_documented": False,
-        "related": ["menelik-ii-osc", "awsad"],
+        "related": ["menelik-ii", "awsad"],
         "source": "Public organizational mandate",
     },
     {
         "id": "enws",
         "name": "Ethiopian Network of Women Shelters (ENWS)",
         "badge": "Shelter & Protection",
-        "categories": ["shelter", "protection", "psychosocial", "economic", "rehabilitation"],
+        "categories": ["shelter", "psychosocial", "economic", "protection"],
         "org_type": "National network of women's shelters",
         "summary": "Shelter coordination, protection, psychosocial counselling, and economic empowerment.",
         "description": "A national network coordinating safe shelters for women and girls escaping violence.",
@@ -148,7 +148,7 @@ INSTITUTIONS = [
         "id": "awsad",
         "name": "Association for Women's Sanctuary and Development (AWSAD)",
         "badge": "Shelter & Rehab",
-        "categories": ["shelter", "psychosocial", "economic", "rehabilitation"],
+        "categories": ["shelter", "rehabilitation", "economic", "psychosocial"],
         "org_type": "Non-governmental shelter and rehabilitation organization",
         "summary": "Safe shelter, holistic rehabilitation, and skills recovery support for survivors.",
         "description": "Provides safe shelter, rehabilitation, and skills training to help survivors rebuild their lives.",
@@ -169,10 +169,10 @@ INSTITUTIONS = [
         "source": "Public organizational mandate",
     },
     {
-        "id": "unhcr-wat-newa",
+        "id": "unhcr-newa",
         "name": "UNHCR Ethiopia, WAT & NEWA",
         "badge": "Specialized Support",
-        "categories": ["legal", "shelter", "protection", "remote"],
+        "categories": ["protection", "legal", "shelter"],
         "org_type": "International and national specialized organizations",
         "summary": "Refugee & displaced-population pathways (UNHCR), Tigray regional shelter & protection (WAT), and women's rights initiatives (NEWA).",
         "description": "Specialized pathways for refugees and displaced women, regional protection services, and national women's rights networks.",
@@ -193,10 +193,10 @@ INSTITUTIONS = [
         "source": "Public organizational mandate",
     },
     {
-        "id": "regional-wsa",
+        "id": "women-social-affairs",
         "name": "Regional Women & Social Affairs Offices",
         "badge": "Regional Mandate",
-        "categories": ["shelter", "protection", "economic", "psychosocial", "rehabilitation"],
+        "categories": ["protection", "economic", "rehabilitation"],
         "org_type": "Government regional bureaus",
         "summary": "Public regional offices coordinating GBV prevention, social support referrals, and women's protection services.",
         "description": "Government bureaus in each region with a mandate for women's protection and social support coordination.",
@@ -219,7 +219,7 @@ INSTITUTIONS = [
         "id": "police-wcpu",
         "name": "Police Women & Child Protection Units",
         "badge": "Protection Services",
-        "categories": ["protection", "legal"],
+        "categories": ["protection"],
         "org_type": "Law enforcement specialized units",
         "summary": "Law enforcement protection units. Contacted only if and when you choose. Mela never notifies police automatically.",
         "description": "Specialized police units for crimes against women and children.",
@@ -235,7 +235,7 @@ INSTITUTIONS = [
         "listing": "optional_contact",
         "remote": False,
         "accessibility_documented": False,
-        "related": ["ewla", "menelik-ii-osc"],
+        "related": ["ewla", "menelik-ii"],
         "source": "Public organizational mandate",
     },
 ]
@@ -388,6 +388,7 @@ CONTACT_METHODS = [
     {"id": "track_messages", "label": "Messages in Track My Request", "note": "Safest: nothing is sent to your phone"},
     {"id": "phone_call", "label": "Phone call to a safe number"},
     {"id": "sms", "label": "SMS to a safe number"},
+    {"id": "no_contact", "label": "No contact — I will check myself"},
 ]
 
 # The 8-step guided report (M14-M20). Every question is optional.

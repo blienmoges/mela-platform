@@ -29,7 +29,7 @@ export function PartnerDetail({ params }: { params: Promise<{ id: string }> }) {
     );
   }
 
-  const publicHref = a.directorySlug ? `/support/${a.directorySlug}` : `/support/partner/${a.id}`;
+  const publicHref = a.directorySlug ? `/support/${a.directorySlug}` : `/support/partner/${a.institutionId ?? a.id}`;
   const field = (label: string, value: string) => (
     <div>
       <dt className="text-[11px] text-muted">{label}</dt>
@@ -44,7 +44,7 @@ export function PartnerDetail({ params }: { params: Promise<{ id: string }> }) {
         <section className="rounded-2xl border border-lilac-200 bg-white p-6">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <p className="text-[11px] text-muted">Application ID: {a.id} • Submitted {fmtDate(a.submittedAt)}</p>
+              <p className="text-[11px] text-muted">Application ID: {a.id} • {a.submittedAt ? `Submitted ${fmtDate(a.submittedAt)}` : "Listed in the verified directory"}</p>
               <h1 className="mt-1 text-2xl font-bold tracking-tight">{a.name}</h1>
             </div>
             {a.status === "pending" ? <span className="rounded-full bg-amber-100 px-3 py-1 text-[11px] font-medium text-amber-800">Pending Review</span> : <StatusBadge status={a.status} />}
@@ -83,7 +83,7 @@ export function PartnerDetail({ params }: { params: Promise<{ id: string }> }) {
               </p>
               {a.note && <p className="mt-2 rounded-lg bg-lilac-50 p-3 text-[12px] text-muted">Note: {a.note}</p>}
               {a.status === "approved" && <Link href={publicHref} className={`${btn.secondary} mt-4 w-full`}>View in Public Directory</Link>}
-              {!a.directorySlug && (
+              {!a.directorySlug && a.status === "declined" && (
                 <button onClick={() => decide(a.id, "pending")} className="mt-2 w-full text-[12px] font-medium text-plum-800 hover:underline">
                   Return to pending review
                 </button>

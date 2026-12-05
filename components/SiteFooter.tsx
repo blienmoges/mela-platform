@@ -79,7 +79,7 @@ export function FullFooter() {
             </ul>
             {col.title === "Platform" && (
               <p className="mt-4 text-[11px] text-muted">
-                Preview build — not connected to live emergency dispatch.
+                Mela is not an emergency dispatch service.
               </p>
             )}
           </div>

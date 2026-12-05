@@ -47,9 +47,9 @@ export default function PrivacyPage() {
       ]}
       aside={
         <section className="rounded-2xl border border-amber-300 bg-amber-50 p-6">
-          <h2 className="font-semibold text-amber-900">About this preview</h2>
+          <h2 className="font-semibold text-amber-900">How Mela protects your information</h2>
           <p className="mt-2 text-[12px] leading-relaxed text-amber-900/80">
-            In this application preview, nothing you enter is sent to any institution or server. Reports, attachments, and codes exist only in the open browser tab and are cleared when you refresh or close it.
+            Your report is encrypted with a key only your private token can unlock; Mela stores no copy of the token. Each referral is sealed so only the institution you chose can open it, and withdrawing destroys Mela&apos;s copy. Mela keeps no IP addresses and needs no account.
           </p>
         </section>
       }

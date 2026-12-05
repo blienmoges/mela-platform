@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useLanguage } from "@/lib/i18n";
 import { ArrowRight, Chat, Check, Search } from "@/components/icons";
 
 type Lang = {
@@ -11,8 +11,8 @@ type Lang = {
 };
 
 const langs: Lang[] = [
-  { id: "am", name: "አማርኛ (Amharic)", note: "Reviewed for public pages & AI guidance", available: true },
-  { id: "en", name: "English", note: "Complete desktop prototype available", available: true },
+  { id: "am", name: "አማርኛ (Amharic)", note: "Every page, the AI Navigator, and referral tracking", available: true },
+  { id: "en", name: "English", note: "Every page, the AI Navigator, and referral tracking", available: true },
   { id: "om", name: "Afaan Oromoo", note: "Translation review planned", available: false },
   { id: "ti-so", name: "ትግርኛ (Tigrinya) & Af-Soomaali", note: "Translation review planned", available: false },
 ];
@@ -47,7 +47,7 @@ const preview = {
 } as const;
 
 export function LanguagePicker() {
-  const [selected, setSelected] = useState<"am" | "en">("am");
+  const { lang: selected, setLang: setSelected } = useLanguage();
   const p = preview[selected];
 
   return (
@@ -94,7 +94,7 @@ export function LanguagePicker() {
         </div>
       </div>
 
-      <section aria-label="Interface preview" className="self-start rounded-2xl border border-lilac-200 bg-white p-6 shadow-sm">
+      <section translate="no" aria-label="Interface preview" className="self-start rounded-2xl border border-lilac-200 bg-white p-6 shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="rounded-full bg-lilac-200 px-2.5 py-0.5 text-[11px] font-medium text-plum-800">{p.label}</span>
           <span className="text-[11px] text-muted">{p.nav}</span>

@@ -4,6 +4,7 @@ import "./globals.css";
 import { ReferralProvider } from "@/lib/referrals";
 import { ReportProvider } from "./report/ReportContext";
 import { AdminProvider } from "@/lib/admin";
+import { LANG_BOOT_SCRIPT, LanguageProvider } from "@/lib/i18n";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -24,13 +25,18 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${ethiopic.variable} h-full antialiased`}>
+    <html lang="en" suppressHydrationWarning className={`${geistSans.variable} ${ethiopic.variable} h-full antialiased`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: LANG_BOOT_SCRIPT }} />
+      </head>
       <body className="min-h-full flex flex-col bg-white text-ink">
+        <LanguageProvider>
         <ReferralProvider>
           <ReportProvider>
             <AdminProvider>{children}</AdminProvider>
           </ReportProvider>
         </ReferralProvider>
+        </LanguageProvider>
       </body>
     </html>
   );

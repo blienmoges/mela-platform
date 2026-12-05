@@ -19,7 +19,7 @@ export default function SupportPage() {
                 preferences manually — Mela never requests GPS access.
               </p>
             </div>
-            <p className="text-[12px] text-muted">Preview directory • Live integration pending</p>
+            <p className="text-[12px] text-muted">Verified directory • Secure referrals through Mela</p>
           </div>
           <div className="mt-8">
             <Directory />

@@ -211,7 +211,7 @@ def all_resources(_: str = Depends(admin_auth)):
 
 class NewResource(BaseModel):
     title: str = Field(..., max_length=150)
-    type: Literal["hotline", "guide"]
+    type: Literal["hotline", "guide", "service", "digital_safety"]
     description: str = Field(..., max_length=500)
     body: list[str] = []
     phone: str | None = Field(None, max_length=40, description="For hotlines. Publish only verified numbers.")

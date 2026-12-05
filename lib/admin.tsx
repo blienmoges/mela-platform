@@ -1,6 +1,7 @@
 "use client";
 
-import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { api, ApiError } from "./api";
 import type { Category, Institution, SupportId } from "./institutions";
 
 /* ---------------- Partner applications ---------------- */
@@ -43,22 +44,25 @@ export type Application = {
   decidedAt?: number;
   /** Set for organizations already documented in the built-in directory. */
   directorySlug?: string;
+  /** Set once approved: the id the organization is published under in the Support Directory. */
+  institutionId?: string;
   sample?: boolean;
 };
 
 export type NewApplication = Pick<Application, "name" | "category" | "city" | "phone" | "email" | "license" | "languages" | "services">;
 
-const day = (d: number, m = 11) => new Date(2026, m, d, 9, 0).getTime();
-
-// Sample applications use reserved ".example" domains and placeholder numbers so no real
-// organization's contact details are invented.
-const seedApplications: Application[] = [
-  { id: "ORG-2026-041", name: "Selam Women's Legal Aid", category: "Legal Aid & Advocacy", city: "Addis Ababa (Bole Sub-city)", phone: "+251 11 000 0041", email: "contact@selam-legal-aid.example", license: "CSO-ET-00041", languages: "Amharic, English, Afaan Oromo", services: "Provides free, confidential legal consultation, court accompaniment, and protective order assistance for survivors in Addis Ababa. Walk-in and referral-based appointments are available Monday through Saturday.", submittedAt: day(4), status: "pending", sample: true },
-  { id: "ORG-2026-040", name: "Hope & Healing Counselling Centre", category: "Psychosocial Counselling", city: "Hawassa", phone: "+251 46 000 0040", email: "intake@hope-healing.example", license: "CSO-ET-00040", languages: "Amharic, Sidaamu Afoo", services: "Trauma-informed individual and group counselling for women and girls, with evening sessions twice a week.", submittedAt: day(3), status: "pending", sample: true },
-  { id: "ORG-2026-039", name: "Addis Safe Haven Shelter", category: "Safe Shelter", city: "Addis Ababa", phone: "+251 11 000 0039", email: "care@addis-safe-haven.example", license: "CSO-ET-00039", languages: "Amharic, English", services: "Short-term confidential shelter with case management, psychosocial support, and referral to legal and medical services. Location shared only after intake.", submittedAt: day(2), status: "pending", sample: true },
-  { id: "ORG-2026-018", name: "Menelik II Hospital One-Stop Centre", category: "Healthcare / One-Stop Centre", city: "Addis Ababa", phone: "", email: "", license: "Public institution", languages: "Amharic, English", services: "Integrated GBV medical treatment, emergency healthcare, and coordinated survivor support.", submittedAt: day(18, 10), status: "approved", decidedAt: day(19, 10), directorySlug: "menelik-ii" },
-  { id: "ORG-2026-010", name: "Ethiopian Women Lawyers Association", category: "Legal Aid & Advocacy", city: "Addis Ababa & Regional", phone: "", email: "", license: "Documented public mandate", languages: "Amharic, English", services: "Legal aid, rights advocacy, and legal consultation for women and survivors of gender-based violence.", submittedAt: day(10, 10), status: "approved", decidedAt: day(12, 10), directorySlug: "ewla" },
-];
+/* Frontend category labels <-> backend category ids */
+const categoryToApi: Record<PartnerCategory, string> = {
+  "Healthcare / One-Stop Centre": "healthcare",
+  "Legal Aid & Advocacy": "legal",
+  "Psychosocial Counselling": "psychosocial",
+  "Safe Shelter": "shelter",
+  "Economic Empowerment": "economic",
+  "Protection Services": "protection",
+};
+const categoryFromApi = (id: string): PartnerCategory =>
+  (Object.entries(categoryToApi).find(([, v]) => v === id)?.[0] as PartnerCategory) ??
+  (id === "rehabilitation" ? "Economic Empowerment" : "Protection Services");
 
 /** An approved application, shaped like a directory institution. */
 export function partnerToInstitution(a: Application): Institution {
@@ -72,7 +76,7 @@ export function partnerToInstitution(a: Application): Institution {
     { label: "Source & verification", value: "Partner application • Approved by Mela admin" },
   ];
   return {
-    slug: `partner-${a.id}`,
+    slug: `partner-${a.institutionId ?? a.id}`,
     name: a.name,
     category: m.category,
     listing: "Public Directory",
@@ -85,7 +89,7 @@ export function partnerToInstitution(a: Application): Institution {
     orgType: `${m.short} partner organization`,
     orgTypeDetail: "Joined the Mela directory through the partner application and admin review process.",
     services: a.services.split(/(?<=\.)\s+/).filter(Boolean).slice(0, 4),
-    referral: `You may contact ${a.name} directly using the details provided. Direct referral submission through Mela is not yet connected for new partners in this preview.`,
+    referral: `You may contact ${a.name} directly using the details provided. ${a.name} was verified by a Mela admin before being listed.`,
     contact,
     related: [],
     supports: m.supports,
@@ -96,84 +100,192 @@ export function partnerToInstitution(a: Application): Institution {
 
 export const resourceTypes = ["Hotline", "Guide", "Service", "Digital Safety"] as const;
 export type ResourceType = (typeof resourceTypes)[number];
-export type Resource = { id: number; title: string; type: ResourceType; description: string; visible: boolean };
+export type Resource = { id: string; title: string; type: ResourceType; description: string; visible: boolean };
 
-const seedResources: Resource[] = [
-  { id: 1, title: "National GBV & Child Helpline (7711)", type: "Hotline", description: "24/7 toll-free crisis support", visible: true },
-  { id: 2, title: "Safety Planning Checklist", type: "Guide", description: "Practical steps for immediate personal safety", visible: true },
-  { id: 3, title: "Medical & Forensic Care Timeline", type: "Guide", description: "72-hour window information for One-Stop Centres", visible: true },
-];
+const typeToApi: Record<ResourceType, string> = { Hotline: "hotline", Guide: "guide", Service: "service", "Digital Safety": "digital_safety" };
+const typeFromApi = (t: string): ResourceType =>
+  (Object.entries(typeToApi).find(([, v]) => v === t)?.[0] as ResourceType) ?? "Guide";
+
+/* ---------------- Backend mapping ---------------- */
+
+type ApiApplication = {
+  application_id: string | null;
+  status: string;
+  submitted_at: string | null;
+  internal_note?: string | null;
+  institution_id?: string | null;
+  organization_name: string;
+  primary_category: string;
+  city_region: string;
+  contact_phone?: string;
+  official_email?: string;
+  registration_number?: string;
+  languages?: string[];
+  services_description?: string;
+  source?: string;
+};
+
+function fromApiApplication(a: ApiApplication): Application {
+  const seeded = !a.application_id;
+  return {
+    id: a.application_id ?? `DIR-${a.institution_id}`,
+    name: a.organization_name,
+    category: categoryFromApi(a.primary_category),
+    city: a.city_region,
+    phone: a.contact_phone ?? "",
+    email: a.official_email ?? "",
+    license: a.registration_number ?? (seeded ? "Documented public mandate" : ""),
+    languages: (a.languages ?? []).join(", "),
+    services: a.services_description ?? (seeded ? "Listed in the verified Mela Support Directory." : ""),
+    submittedAt: a.submitted_at ? Date.parse(a.submitted_at) : 0,
+    status: a.status === "approved" ? "approved" : a.status === "declined" ? "declined" : "pending",
+    note: a.internal_note ?? undefined,
+    directorySlug: seeded ? a.institution_id ?? undefined : undefined,
+    institutionId: a.institution_id ?? undefined,
+  };
+}
+
+type ApiInstitution = {
+  id: string; name: string; categories: string[]; summary: string; description: string; coverage: string;
+  languages?: string[]; source?: string; contact?: Record<string, string>;
+};
+
+function partnerFromDirectory(i: ApiInstitution): Institution {
+  return partnerToInstitution({
+    id: i.id, institutionId: i.id, name: i.name, category: categoryFromApi(i.categories[0]), city: i.coverage,
+    phone: i.contact?.telephone_hotline ?? "", email: i.contact?.website_email ?? "", license: "Verified by Mela admin",
+    languages: (i.languages ?? []).join(", "), services: i.description, submittedAt: 0, status: "approved",
+  });
+}
 
 /* ---------------- Store ---------------- */
 
-/** Preview-only credentials. There is no real authentication without a backend. */
-export const PREVIEW_ADMIN = { email: "admin@mela-support.org", password: "mela-preview" };
+/** Demo console account (the backend seeds it from MELA_ADMIN_EMAIL / MELA_ADMIN_PASSWORD). */
+export const PREVIEW_ADMIN = { email: "admin@mela-support.org", password: "mela-demo-2026" };
 
 type Store = {
   signedIn: boolean;
-  signIn: (email: string, password: string) => boolean;
+  signIn: (email: string, password: string) => Promise<boolean>;
   signOut: () => void;
   applications: Application[];
-  apply: (a: NewApplication) => Application;
-  decide: (id: string, status: PartnerStatus, note?: string) => void;
+  apply: (a: NewApplication) => Promise<Application>;
+  decide: (id: string, status: PartnerStatus, note?: string) => Promise<void>;
   approvedPartners: Institution[];
   resources: Resource[];
-  addResource: (r: Omit<Resource, "id" | "visible">) => void;
-  toggleResource: (id: number) => void;
+  addResource: (r: Omit<Resource, "id" | "visible">) => Promise<void>;
+  toggleResource: (id: string) => Promise<void>;
 };
 
 const Ctx = createContext<Store | null>(null);
+const SESSION_KEY = "mela-admin-session";
 
 export function AdminProvider({ children }: { children: ReactNode }) {
-  const [signedIn, setSignedIn] = useState(false);
-  const [applications, setApplications] = useState(seedApplications);
-  const [resources, setResources] = useState(seedResources);
+  const [session, setSession] = useState<string | null>(null);
+  const [applications, setApplications] = useState<Application[]>([]);
+  const [resources, setResources] = useState<Resource[]>([]);
+  const [approvedPartners, setApprovedPartners] = useState<Institution[]>([]);
 
-  const signIn = useCallback((email: string, password: string) => {
-    const ok = email.trim().toLowerCase() === PREVIEW_ADMIN.email && password === PREVIEW_ADMIN.password;
-    setSignedIn(ok);
-    return ok;
+  // Admin session lives only for this browser tab.
+  useEffect(() => {
+    const s = sessionStorage.getItem(SESSION_KEY);
+    if (s) setSession(s);
   }, []);
 
-  const nextNumber = useRef(Math.max(...seedApplications.map((x) => Number(x.id.slice(-3)))) + 1);
-  const apply = useCallback((a: NewApplication) => {
-    const created: Application = {
-      ...a,
-      id: `ORG-${new Date().getFullYear()}-${String(nextNumber.current++).padStart(3, "0")}`,
-      submittedAt: Date.now(),
-      status: "pending",
-    };
-    setApplications((all) => [created, ...all]);
+  const auth = useCallback((token: string | null) => (token ? { Authorization: `Bearer ${token}` } : undefined), []);
+
+  const loadPublic = useCallback(async () => {
+    try {
+      const [res, dir] = await Promise.all([
+        api<{ id: string; title: string; summary?: string; type: string }[]>("/resources"),
+        api<{ items: ApiInstitution[] }>("/directory/institutions?limit=100"),
+      ]);
+      setApprovedPartners(dir.items.filter((i) => i.source === "Verified partner application").map(partnerFromDirectory));
+      return res;
+    } catch {
+      return null;
+    }
+  }, []);
+
+  const loadAll = useCallback(async (token: string | null) => {
+    const pub = await loadPublic();
+    if (!token) {
+      if (pub) setResources(pub.map((r) => ({ id: r.id, title: r.title, type: typeFromApi(r.type), description: r.summary ?? "", visible: true })));
+      return;
+    }
+    try {
+      const [partners, res] = await Promise.all([
+        api<{ items: ApiApplication[] }>("/admin/partners", { headers: auth(token) }),
+        api<{ id: string; title: string; type: string; description: string; visibility: string }[]>("/admin/resources", { headers: auth(token) }),
+      ]);
+      setApplications(partners.items.map(fromApiApplication));
+      setResources(res.map((r) => ({ id: r.id, title: r.title, type: typeFromApi(r.type), description: r.description, visible: r.visibility === "published" })));
+    } catch (e) {
+      if (e instanceof ApiError && e.status === 401) {
+        sessionStorage.removeItem(SESSION_KEY);
+        setSession(null);
+      }
+    }
+  }, [auth, loadPublic]);
+
+  useEffect(() => {
+    loadAll(session);
+  }, [session, loadAll]);
+
+  const signIn = useCallback(async (email: string, password: string) => {
+    try {
+      const r = await api<{ session_token: string }>("/admin/login", { json: { email: email.trim().toLowerCase(), password } });
+      sessionStorage.setItem(SESSION_KEY, r.session_token);
+      setSession(r.session_token);
+      return true;
+    } catch {
+      return false;
+    }
+  }, []);
+
+  const signOut = useCallback(() => {
+    sessionStorage.removeItem(SESSION_KEY);
+    setSession(null);
+    setApplications([]);
+  }, []);
+
+  const apply = useCallback(async (a: NewApplication) => {
+    const r = await api<{ application_id: string }>("/partners/applications", {
+      json: {
+        organization_name: a.name, primary_category: categoryToApi[a.category], city_region: a.city,
+        registration_number: a.license, contact_phone: a.phone, official_email: a.email,
+        languages: a.languages.split(",").map((l) => l.trim()).filter(Boolean), services_description: a.services,
+      },
+    });
+    const created: Application = { ...a, id: r.application_id, submittedAt: Date.now(), status: "pending" };
+    if (session) loadAll(session);
     return created;
-  }, []);
+  }, [session, loadAll]);
 
-  const decide = useCallback((id: string, status: PartnerStatus, note?: string) => {
-    const now = Date.now();
-    setApplications((all) => all.map((a) => (a.id === id ? { ...a, status, note: note?.trim() || a.note, decidedAt: status === "pending" ? undefined : now } : a)));
-  }, []);
+  const decide = useCallback(async (id: string, status: PartnerStatus, note?: string) => {
+    const action = status === "approved" ? "approve" : status === "declined" ? "decline" : "hold";
+    await api(`/admin/partners/${encodeURIComponent(id)}/${action}`, { json: { internal_note: note?.trim() || null }, headers: auth(session) });
+    await loadAll(session);
+  }, [auth, session, loadAll]);
 
-  const addResource = useCallback((r: Omit<Resource, "id" | "visible">) => {
-    setResources((all) => [...all, { ...r, id: Math.max(0, ...all.map((x) => x.id)) + 1, visible: true }]);
-  }, []);
+  const addResource = useCallback(async (r: Omit<Resource, "id" | "visible">) => {
+    await api("/admin/resources", { json: { title: r.title, type: typeToApi[r.type], description: r.description }, headers: auth(session) });
+    await loadAll(session);
+  }, [auth, session, loadAll]);
 
-  const toggleResource = useCallback((id: number) => {
-    setResources((all) => all.map((r) => (r.id === id ? { ...r, visible: !r.visible } : r)));
-  }, []);
+  const toggleResource = useCallback(async (id: string) => {
+    const cur = resources.find((x) => x.id === id);
+    if (!cur) return;
+    await api(`/admin/resources/${encodeURIComponent(id)}`, { method: "PATCH", json: { visibility: cur.visible ? "hidden" : "published" }, headers: auth(session) });
+    await loadAll(session);
+  }, [auth, session, resources, loadAll]);
 
   const value = useMemo<Store>(
     () => ({
-      signedIn,
-      signIn,
-      signOut: () => setSignedIn(false),
-      applications,
-      apply,
-      decide,
-      approvedPartners: applications.filter((a) => a.status === "approved" && !a.directorySlug).map(partnerToInstitution),
-      resources,
-      addResource,
-      toggleResource,
+      signedIn: !!session, signIn, signOut, applications, apply, decide, approvedPartners,
+      // Signed-in admins see hidden resources too; public pages filter on `visible`.
+      resources, addResource, toggleResource,
     }),
-    [signedIn, signIn, applications, apply, decide, resources, addResource, toggleResource],
+    [session, signIn, signOut, applications, apply, decide, approvedPartners, resources, addResource, toggleResource],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

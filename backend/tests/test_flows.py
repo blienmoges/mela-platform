@@ -68,7 +68,7 @@ def test_guided_report_full_journey(client):
     rep = {"incident_types": ["physical", "emotional"], "narrative": "He threatened me with a knife last night.",
            "when": "last_72_hours", "region": "Addis Ababa", "situational_context": "medical_counselling_no_police",
            "contact_method": "track_messages", "needs": ["healthcare", "psychosocial", "legal"], "safe_times": "morning"}
-    share = {"institution_id": "menelik-ii-osc"}
+    share = {"institution_id": "menelik-ii"}
     pv = client.post(f"{API}/reports/preview", json={"report": rep, "share": share, "attachments": [
         {"filename": "voice-note-01.m4a", "include": True}, {"filename": "document-photo-01.jpg", "include": False}]}).json()
     assert "Excluded attachment: document-photo-01.jpg" in pv["sharing_summary"]["will_not_be_shared"]
@@ -85,7 +85,7 @@ def test_guided_report_full_journey(client):
     h = {"X-Mela-Token": res["access_token"]}
     rid = ref["referral_id"]
 
-    ph, key = creds(client, "menelik-ii-osc")
+    ph, key = creds(client, "menelik-ii")
     pk = {**ph, "X-Institution-Private-Key": key}
     opened = client.get(f"{API}/provider/referrals/{rid}", headers=pk).json()["shared_by_survivor"]
     assert opened["incident_types"] == ["physical", "emotional"] and opened["narrative"].startswith("He threatened")

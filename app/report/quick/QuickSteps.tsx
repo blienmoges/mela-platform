@@ -170,7 +170,7 @@ export function QuickShare() {
           </p>
           <label className="mt-4 flex items-start gap-3 rounded-xl border border-lilac-200 bg-lilac-50 p-4 text-[12px]">
             <input type="checkbox" checked={consent} onChange={(e) => setConsentFor(e.target.checked ? scope : null)} className="mt-0.5 h-4 w-4 accent-plum-800" />
-            I authorize sharing the selected items with {inst.shortName ?? inst.name} in this application preview.
+            I authorize sharing the selected items with {inst.shortName ?? inst.name}.
           </label>
           <button
             disabled={!consent}
@@ -179,7 +179,7 @@ export function QuickShare() {
           >
             Submit Referral <Send width={14} height={14} />
           </button>
-          <p className="mt-3 flex gap-1.5 text-[11px] text-muted"><Info width={12} height={12} className="mt-0.5 shrink-0" /> Not transmitted to live institutional systems in this preview.</p>
+          <p className="mt-3 flex gap-1.5 text-[11px] text-muted"><Info width={12} height={12} className="mt-0.5 shrink-0" /> Encrypted on submission. Only the institution you choose can open it.</p>
         </aside>
       </div>
       <div className="mt-8 flex flex-wrap justify-between gap-3 border-t border-lilac-200 pt-6">

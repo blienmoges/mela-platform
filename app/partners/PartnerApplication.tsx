@@ -12,6 +12,8 @@ export function PartnerApplication() {
   const { apply } = useAdmin();
   const [form, setForm] = useState<NewApplication>(empty);
   const [submitted, setSubmitted] = useState<Application | null>(null);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const set = (k: keyof NewApplication) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
     setForm((f) => ({ ...f, [k]: e.target.value }));
   const field = "mt-1.5 w-full rounded-md border border-lilac-200 bg-lilac-50 px-3 py-2.5 text-[13px] focus:border-plum-600 focus:outline-none";
@@ -27,7 +29,7 @@ export function PartnerApplication() {
             Thank you. <strong className="text-ink">{submitted.name}</strong> will be reviewed by the Mela team before it appears in the Support Directory.
           </p>
           <p className="mx-auto mt-5 w-fit rounded-lg bg-lilac-100 px-4 py-2 font-mono text-sm text-plum-900">Application ID: {submitted.id}</p>
-          <p className="mt-3 text-[12px] text-muted">Preview: the application is held in this browser tab only and is visible in the Admin Console.</p>
+          <p className="mt-3 text-[12px] text-muted">Keep this ID for your records. A Mela admin verifies your registration before your organization is listed.</p>
           <div className="mt-6 flex justify-center gap-3">
             <Link href="/support" className={btn.primary}>Back to Support Directory</Link>
             <button onClick={() => { setForm(empty); setSubmitted(null); }} className={btn.secondary}>Submit Another</button>
@@ -46,10 +48,18 @@ export function PartnerApplication() {
       <p className="mt-1 text-[13px] text-muted">Submit your organization&apos;s details to be reviewed by the Mela team and listed in the verified Support Directory.</p>
 
       <form
-        onSubmit={(e) => {
+        onSubmit={async (e) => {
           e.preventDefault();
           const trimmed = Object.fromEntries(Object.entries(form).map(([k, v]) => [k, typeof v === "string" ? v.trim() : v])) as NewApplication;
-          setSubmitted(apply(trimmed));
+          setSending(true);
+          setError(null);
+          try {
+            setSubmitted(await apply(trimmed));
+          } catch (err) {
+            setError(err instanceof Error ? err.message : "The application could not be sent. Please try again.");
+          } finally {
+            setSending(false);
+          }
         }}
         className="mt-6 rounded-2xl border border-lilac-200 bg-white p-6"
       >
@@ -72,8 +82,8 @@ export function PartnerApplication() {
         <label className={`${label} mt-5`}>Languages Supported<input value={form.languages} onChange={set("languages")} placeholder="e.g., Amharic, English, Afaan Oromo" className={field} /></label>
         <label className={`${label} mt-5`}>Services Description<textarea required value={form.services} onChange={set("services")} rows={4} placeholder="Briefly describe the support services you provide and operating hours..." className={field} /></label>
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-lilac-200 pt-5">
-          <p className="text-[12px] text-muted">Applications are reviewed by Mela admins before listing.</p>
-          <button type="submit" className={btn.primary}>Submit Application <Send width={14} height={14} /></button>
+          <p className="text-[12px] text-muted">{error ? <span role="alert" className="text-red-700">{error}</span> : "Applications are reviewed by Mela admins before listing."}</p>
+          <button type="submit" disabled={sending} className={`${btn.primary} disabled:opacity-60`}>{sending ? "Submitting…" : "Submit Application"} <Send width={14} height={14} /></button>
         </div>
       </form>
     </div>

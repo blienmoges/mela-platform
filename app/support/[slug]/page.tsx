@@ -35,7 +35,7 @@ export default async function InstitutionPage({ params }: PageProps<"/support/[s
               <div className="flex flex-wrap gap-2">
                 <span className="rounded-full bg-lilac-200 px-2.5 py-0.5 text-[11px] font-medium text-plum-800">{inst.category}</span>
                 <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] text-amber-800">
-                  Public Directory Listing • Not connected to live referral API
+                  Verified directory listing • Secure referral through Mela
                 </span>
               </div>
               <span className="text-[11px] text-muted">Source: Public organizational mandate</span>

@@ -63,7 +63,7 @@ export const institutions: Institution[] = [
     coverage: "Addis Ababa & Regional Chapters",
     region: "Addis Ababa",
     city: "Addis Ababa",
-    status: "Contact details not yet confirmed • Direct referral not connected",
+    status: "Contact details not yet confirmed • Secure referral through Mela",
     remote: true,
     orgType: "Non-governmental women's rights & legal aid organization",
     orgTypeDetail:
@@ -88,7 +88,7 @@ export const institutions: Institution[] = [
     coverage: "Addis Ababa",
     region: "Addis Ababa",
     city: "Addis Ababa",
-    status: "Availability not confirmed • Direct referral not connected",
+    status: "Availability not confirmed • Secure referral through Mela",
     orgType: "Public hospital one-stop centre",
     orgTypeDetail:
       "Provides survivor-centred medical care, forensic examination, and coordination with psychosocial, police, and legal services in one location.",

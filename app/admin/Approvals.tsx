@@ -102,7 +102,7 @@ export function Approvals() {
                   </td>
                   <td className="px-4 py-3">{shortCategory(a.category)}</td>
                   <td className="px-4 py-3">{a.city.split(" (")[0]}</td>
-                  <td className="px-4 py-3">{fmtDate(a.submittedAt)}</td>
+                  <td className="px-4 py-3">{a.submittedAt ? fmtDate(a.submittedAt) : "Directory listing"}</td>
                   <td className="px-4 py-3"><StatusBadge status={a.status} /></td>
                   <td className="px-4 py-3">
                     <div className="flex justify-end gap-2">

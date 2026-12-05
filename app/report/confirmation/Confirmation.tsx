@@ -25,6 +25,22 @@ export function Confirmation() {
     );
   }
 
+  if (referral.pending || referral.error) {
+    return (
+      <div className="mx-auto max-w-2xl px-6 py-16 text-center">
+        <h1 className="text-2xl font-bold">{referral.error ? "Your referral was not sent" : "Sending your referral securely…"}</h1>
+        <p className="mt-2 text-sm text-muted">
+          {referral.error ?? "Encrypting your information and sealing it for the institution you chose. This takes a few seconds."}
+        </p>
+        {referral.error && (
+          <div className="mt-6 flex justify-center gap-3">
+            <Link href="/report" className={btn.primary}>Try again</Link>
+          </div>
+        )}
+      </div>
+    );
+  }
+
   const inst = getInstitution(referral.institution);
   const copy = async () => {
     try {
@@ -44,7 +60,7 @@ export function Confirmation() {
           <div>
             <p className="text-[11px] text-muted">Request Reference: {referral.ref}</p>
             <h1 className="text-2xl font-bold tracking-tight">Referral Confirmation</h1>
-            <p className="text-[12px] text-muted">Recorded in Mela&apos;s application preview. This request has not been transmitted to the named institution.</p>
+            <p className="text-[12px] text-muted">Sent securely. Only the institution you chose can open it, and you can withdraw it anytime with your token.</p>
           </div>
         </div>
 
@@ -70,7 +86,7 @@ export function Confirmation() {
           </div>
           <div>
             <dt className="text-[11px] text-muted">Referral Status</dt>
-            <dd className="mt-1"><span className="rounded-full bg-lilac-200 px-2.5 py-0.5 text-[11px] font-medium text-plum-800">Recorded in Preview</span></dd>
+            <dd className="mt-1"><span className="rounded-full bg-lilac-200 px-2.5 py-0.5 text-[11px] font-medium text-plum-800">Sent securely</span></dd>
           </div>
         </dl>
 

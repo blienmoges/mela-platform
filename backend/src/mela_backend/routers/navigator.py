@@ -39,10 +39,10 @@ _PII = [
 
 _NEED_WORDS = {
     "healthcare": ["hospital", "doctor", "injur", "pregnan", "hiv", "medical", "hurt", "bleed", "raped", "rape",
-                   "ሆስፒታል", "ሐኪም", "ጤና", "ቁስል", "ተደፈር"],
-    "legal": ["law", "lawyer", "court", "divorce", "rights", "custody", "legal", "ሕግ", "ጠበቃ", "ፍርድ", "ፍቺ"],
-    "psychosocial": ["sad", "afraid", "scared", "depress", "talk to someone", "counsel", "trauma", "ፍርሃት", "ማማከር", "ጭንቀት"],
-    "shelter": ["shelter", "leave home", "nowhere to go", "safe place", "kicked out", "መጠለያ", "የምሄድበት"],
+                   "ሆስፒታል", "ሐኪም", "ሀኪም", "ጤና", "ቁስል", "ተደፈር", "ሕክምና", "ህክምና", "እርግዝና", "ደም", "ኤች"],
+    "legal": ["law", "lawyer", "court", "divorce", "rights", "custody", "legal", "ሕግ", "ህግ", "ጠበቃ", "ፍርድ", "ፍቺ", "መብት"],
+    "psychosocial": ["sad", "afraid", "scared", "depress", "talk to someone", "counsel", "trauma", "ፍርሃት", "ማማከር", "ጭንቀት", "ምክር", "አማካሪ", "ሐዘን", "ማውራት"],
+    "shelter": ["shelter", "leave home", "nowhere to go", "safe place", "kicked out", "መጠለያ", "የምሄድበት", "መሸሸጊያ", "ቤት የለኝም"],
     "economic": ["money", "job", "work", "income", "depend", "ገንዘብ", "ሥራ"],
     "remote": ["phone", "online", "call", "ስልክ"],
 }
@@ -104,7 +104,7 @@ def _directory_context(needs: list[str], region: str | None) -> list[dict]:
 
 # Reviewed knowledge-base answers used when the AI is off or unavailable.
 KB = [
-    {"match": ["counsel", "without reporting", "without police", "ያለ ፖሊስ", "ማማከር"],
+    {"match": ["counsel", "without reporting", "without police", "ያለ ፖሊስ", "ፖሊስ ሳ", "ሳላሳውቅ", "ሳልናገር", "ማማከር"],
      "needs": ["psychosocial", "healthcare"],
      "en": "Yes. You can receive counselling and medical care without reporting to the police. Reporting is your choice, "
            "and support services do not require a police report. One-Stop Centres and counselling services can help you "

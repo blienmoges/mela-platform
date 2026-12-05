@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Languages } from "./icons";
 import { LogoMark } from "./Logo";
+import { LanguageToggle } from "@/lib/i18n";
 
 const nav = [
   { href: "/", label: "Home", key: "home" },
@@ -19,7 +20,7 @@ export function Logo() {
       <LogoMark size={32} title="" />
       <span className="leading-tight">
         <span className="block text-[15px] font-semibold text-plum-900">
-          Mela <span className="font-normal">መላ</span>
+          <span translate="no">Mela <span className="font-normal">መላ</span></span>
         </span>
         <span className="block text-[11px] text-muted">Your safety. Your voice.</span>
       </span>
@@ -51,17 +52,18 @@ export function SiteHeader({ active }: { active?: NavKey }) {
             );
           })}
         </nav>
-        <Link
-          href="/language"
-          className={`flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-[12px] ${
-            active === "language"
-              ? "border-plum-700 bg-lilac-100 text-plum-800"
-              : "border-lilac-200 text-ink hover:border-plum-600"
-          }`}
-        >
-          <Languages width={14} height={14} />
-          EN / አማ
-        </Link>
+        <div className="flex items-center gap-2">
+          <LanguageToggle />
+          <Link
+            href="/language"
+            aria-label="Language & accessibility"
+            className={`grid h-8 w-8 place-items-center rounded-lg border ${
+              active === "language" ? "border-plum-700 bg-lilac-100 text-plum-800" : "border-lilac-200 text-ink hover:border-plum-600"
+            }`}
+          >
+            <Languages width={14} height={14} />
+          </Link>
+        </div>
       </div>
     </header>
   );

@@ -10,7 +10,7 @@ import { AccessStateCard, type AccessState } from "./shared";
 
 export function TrackEntry() {
   const router = useRouter();
-  const { unlock, referrals, lockedUntil } = useReferrals();
+  const { unlock, referrals, lockedUntil, loadSample } = useReferrals();
   const [code, setCode] = useState("");
   const [show, setShow] = useState(false);
   const [state, setState] = useState<AccessState | null>(null);
@@ -38,8 +38,8 @@ export function TrackEntry() {
     if (!code.trim() || state === "loading" || state === "rate-limit") return;
     setState("loading");
     // Brief pause so the check feels deliberate and failures are not instantly enumerable.
-    timer.current = setTimeout(() => {
-      const res = unlock(code);
+    timer.current = setTimeout(async () => {
+      const res = await unlock(code);
       if (res.ok) {
         setCode("");
         setState(null);
@@ -67,7 +67,7 @@ export function TrackEntry() {
                 onChange={(e) => { setCode(e.target.value); if (state === "invalid") setState(null); }}
                 autoComplete="off"
                 spellCheck={false}
-                placeholder="MELA-XXXX-XXXX"
+                placeholder="MELA-XXXX-XXXX-XXXX-XXXX-XXXX"
                 className="min-w-0 flex-1 bg-transparent py-2.5 font-mono text-[14px] tracking-wider focus:outline-none"
               />
               <button type="button" onClick={() => setShow((s) => !s)} className="text-[11px] font-medium text-plum-800">{show ? "Hide" : "Show"}</button>
@@ -86,7 +86,7 @@ export function TrackEntry() {
         )}
 
         <p className="text-[12px] text-muted">
-          Preview: try the sample code <button type="button" onClick={() => setCode(DEMO_TOKEN)} className="font-mono font-medium text-plum-800 underline">{DEMO_TOKEN}</button>.
+          Demo: <button type="button" onClick={async () => { const t = await loadSample(); if (t) { setCode(t); setShow(true); } }} className="font-medium text-plum-800 underline">{DEMO_TOKEN}</button> (creates a sample request already in progress).
           {sessionCount > 0 && <> You also have <Link href="/track/requests" className="font-medium text-plum-800 underline">{sessionCount} request{sessionCount > 1 ? "s" : ""} from this session</Link>.</>}
         </p>
       </div>

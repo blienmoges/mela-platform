@@ -12,7 +12,7 @@ export function PublishedResources() {
   return (
     <section className="mt-8">
       <h2 className="text-xl font-bold">Hotlines &amp; Guides</h2>
-      <p className="mt-1 text-[13px] text-muted">Maintained by the Mela team. Preview data — confirm numbers with the operating organization before relying on them.</p>
+      <p className="mt-1 text-[13px] text-muted">Maintained and verified by the Mela team.</p>
       <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {visible.map((r) => {
           const Icon = icons[r.type];

@@ -3,25 +3,33 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ChatPlus, Mic, Send, Sparkle } from "@/components/icons";
-import { amharicNote, answer, isAmharic, suggested, topics, type KbLink } from "@/lib/knowledge";
+import { answer, isAmharic, suggested, topics, type KbLink } from "@/lib/knowledge";
+import { api } from "@/lib/api";
+import { useLanguage } from "@/lib/i18n";
 
-type Msg = { id: number; role: "user" | "ai"; text: string; links?: KbLink[]; note?: string };
+type ChatReply = {
+  reply: string;
+  source: "ai" | "knowledge_base" | "directory";
+  urgent_safety: unknown | null;
+  suggested_institutions: { id: string; name: string }[];
+};
+
+type Msg = { id: number; role: "user" | "ai"; text: string; links?: KbLink[]; note?: string; source?: ChatReply["source"] | "local" };
 
 export function Navigator() {
+  const { lang } = useLanguage();
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
   const [thinking, setThinking] = useState(false);
   const [micNote, setMicNote] = useState(false);
   const nextId = useRef(0);
   const endRef = useRef<HTMLDivElement>(null);
-  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   // Braces matter: in current Chrome scrollIntoView returns a Promise, and React
   // would treat a returned value as the effect's cleanup function and crash.
   useEffect(() => {
     if (messages.length) endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [messages, thinking]);
-  useEffect(() => () => clearTimeout(timer.current), []);
 
   const ask = (text: string) => {
     const q = text.trim();
@@ -30,15 +38,28 @@ export function Navigator() {
     setMicNote(false);
     setMessages((m) => [...m, { id: nextId.current++, role: "user", text: q }]);
     setThinking(true);
-    timer.current = setTimeout(() => {
+    const history = [...messages, { role: "user" as const, text: q }]
+      .slice(-20)
+      .map((m) => ({ role: m.role === "ai" ? "assistant" : "user", content: m.text }));
+    const fallback = () => {
       const a = answer(q);
-      setMessages((m) => [...m, { id: nextId.current++, role: "ai", text: a.answer, links: a.links, note: isAmharic(q) ? amharicNote : undefined }]);
-      setThinking(false);
-    }, 600);
+      return { text: a.answer, links: a.links, source: "local" as const };
+    };
+    api<ChatReply>("/navigator/chat", { json: { messages: history, language: lang === "am" || isAmharic(q) ? "am" : "en" } })
+      .then((r) => {
+        const links: KbLink[] = r.suggested_institutions.map((i) => ({ label: i.name, href: `/support/${i.id}` }));
+        if (r.urgent_safety) links.unshift({ label: "Urgent safety information", href: "/safety" });
+        links.push({ label: "Request assistance", href: "/support" });
+        return { text: r.reply, links, source: r.source };
+      })
+      .catch(fallback)
+      .then((a) => {
+        setMessages((m) => [...m, { id: nextId.current++, role: "ai", text: a.text, links: a.links, source: a.source }]);
+        setThinking(false);
+      });
   };
 
   const reset = () => {
-    clearTimeout(timer.current);
     setMessages([]);
     setThinking(false);
     setInput("");
@@ -96,7 +117,7 @@ export function Navigator() {
                 <li key={m.id} className={m.role === "user" ? "flex justify-end" : "flex"}>
                   <div className={m.role === "user" ? "max-w-[80%] rounded-2xl rounded-br-sm bg-plum-800 px-4 py-2.5 text-[14px] text-white" : "max-w-[85%] rounded-2xl rounded-bl-sm border border-lilac-200 bg-lilac-50 px-4 py-3 text-[14px] leading-relaxed"}>
                     {m.note && <p className="mb-2 rounded-md bg-amber-50 px-2.5 py-1.5 text-[11px] text-amber-900">{m.note}</p>}
-                    {m.text}
+                    <span className="whitespace-pre-line">{m.text}</span>
                     {m.links && (
                       <div className="mt-3 flex flex-wrap gap-2">
                         {m.links.map((l) => (
@@ -106,7 +127,7 @@ export function Navigator() {
                         ))}
                       </div>
                     )}
-                    {m.role === "ai" && <p className="mt-2 text-[10px] text-muted">From Mela&apos;s reviewed knowledge base • General information, not professional advice</p>}
+                    {m.role === "ai" && <p className="mt-2 text-[10px] text-muted">{m.source === "ai" ? "Mela AI, grounded in the verified directory and reviewed guides" : "From Mela\u2019s reviewed knowledge base"} • General information, not professional advice • Not saved</p>}
                   </div>
                 </li>
               ))}
@@ -129,8 +150,8 @@ export function Navigator() {
               Send <Send width={14} height={14} />
             </button>
           </div>
-          {micNote && <p className="mt-2 text-[12px] text-plum-800">Voice input is not active in this preview. Mela never turns on your microphone automatically.</p>}
-          <p className="mt-2 text-[11px] text-muted">Avoid sharing names or private identifiers. Preview build uses reviewed knowledge-base responses.</p>
+          {micNote && <p className="mt-2 text-[12px] text-plum-800">Voice input is coming soon. Mela never turns on your microphone automatically.</p>}
+          <p className="mt-2 text-[11px] text-muted">Avoid sharing names or private identifiers. Conversations are not saved, and personal details are removed before AI processing.</p>
         </form>
       </section>
     </div>

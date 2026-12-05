@@ -31,13 +31,13 @@ export function SignIn() {
       <div className="w-full max-w-sm">
         <div className="text-center">
           <span className="inline-block"><LogoMark size={40} title="" /></span>
-          <h1 className="mt-3 text-xl font-bold">Mela <span className="font-normal">መላ</span> Admin</h1>
+          <h1 className="mt-3 text-xl font-bold"><span translate="no">Mela <span className="font-normal">መላ</span></span> Admin</h1>
           <p className="mt-1 text-[13px] text-muted">Sign in to review partner organizations and manage public resources.</p>
         </div>
         <form
-          onSubmit={(e) => {
+          onSubmit={async (e) => {
             e.preventDefault();
-            if (signIn(email, password)) {
+            if (await signIn(email, password)) {
               setPassword("");
               router.push("/admin/partners");
             } else setError(true);
@@ -63,7 +63,7 @@ export function SignIn() {
         <p className="mt-4 flex gap-2 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2.5 text-[11px] text-amber-900">
           <Info width={13} height={13} className="mt-px shrink-0" />
           <span>
-            Preview only — there is no real authentication until a backend is connected. Demo account:{" "}
+            Demo console account for judging (sessions are signed and expire after 8 hours):{" "}
             <span className="font-mono">{PREVIEW_ADMIN.email}</span> / <span className="font-mono">{PREVIEW_ADMIN.password}</span>
           </span>
         </p>

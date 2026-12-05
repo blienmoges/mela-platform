@@ -45,8 +45,8 @@ export default function HomePage() {
       <div className="border-b border-lilac-200 bg-lilac-100">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-6 py-2 text-[12px]">
           <p className="text-muted">
-            <strong className="font-semibold text-plum-900">Application Preview:</strong> Institutional
-            submissions and referral status updates are not yet connected to live external systems.
+            <strong className="font-semibold text-plum-900">Pilot:</strong> Referrals are encrypted end-to-end and
+            only the institution you choose can open them. Partner institutions are being onboarded.
           </p>
           <Link href="/safety" className="flex items-center gap-1 font-medium text-red-700 hover:underline">
             <Alert width={13} height={13} /> Urgent Safety Information

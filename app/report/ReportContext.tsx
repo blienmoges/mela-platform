@@ -5,6 +5,7 @@ import type { SupportId } from "@/lib/institutions";
 import { contactMethods, contactTimes, regions, timeframes } from "@/lib/report";
 import { useReferrals, type Referral } from "@/lib/referrals";
 import { contextLabel, incidentLabels } from "./summary";
+import { contactToApi, incidentsToApi, regionToApi, supportsToApi, timeframeToApi } from "@/lib/api";
 
 export type AttachmentKind = "Audio" | "Photo" | "Video";
 
@@ -147,6 +148,22 @@ export function ReportProvider({ children }: { children: ReactNode }) {
         purpose: "Review of requested support and care preparation",
       },
       contact: { method: draft.contactMethod, phone: draft.phone.trim(), time: draft.contactTime },
+      submission: {
+        type: "report",
+        report: {
+          incident_types: incidentsToApi(draft.types),
+          region: regionToApi(draft.region),
+          when: timeframeToApi(draft.timeframe) ?? null,
+          situational_context: draft.situation && draft.situation !== "Prefer not to answer" ? draft.situation : null,
+          contact_method: contactToApi(draft.contactMethod),
+          safe_contact: draft.phone.trim() || null,
+          safe_times: draft.contactTime.toLowerCase(),
+          narrative: draft.story.trim() || null,
+          needs: supportsToApi(draft.supports),
+          preferred_language: document.documentElement.lang === "am" ? "am" : "en",
+        },
+        files: attachments.map(({ url, name, mime, include }) => ({ url, name, mime, include })),
+      },
     });
     // Included files now belong to the referral; keep their URLs alive.
     included.forEach((a) => urls.current.delete(a.url));
