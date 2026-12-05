@@ -5,8 +5,9 @@ import { useState } from "react";
 import { ArrowLeft, CheckCircle, ChevronDown, Send } from "@/components/icons";
 import { btn } from "@/components/ui";
 import { partnerCategories, useAdmin, type Application, type NewApplication, type PartnerCategory } from "@/lib/admin";
+import { ethiopianRegions } from "@/lib/institutions";
 
-const empty: NewApplication = { name: "", category: partnerCategories[0], city: "", phone: "", email: "", license: "", languages: "", services: "" };
+const empty: NewApplication = { name: "", category: partnerCategories[0], city: "", region: ethiopianRegions[0], phone: "", email: "", license: "", languages: "", services: "" };
 
 export function PartnerApplication() {
   const { apply } = useAdmin();
@@ -74,7 +75,16 @@ export function PartnerApplication() {
               <ChevronDown width={14} height={14} className="pointer-events-none absolute right-2.5 top-1/2 mt-[3px] -translate-y-1/2 text-muted" />
             </span>
           </label>
-          <label className={label}>City / Region<input required value={form.city} onChange={set("city")} placeholder="e.g., Addis Ababa (Bole Sub-city)" className={field} /></label>
+          <label className={label}>City<input required value={form.city} onChange={set("city")} placeholder="e.g., Hawassa" className={field} /></label>
+          <label className={label}>
+            Region
+            <span className="relative block">
+              <select value={form.region} onChange={set("region")} className={`${field} appearance-none pr-8`}>
+                {ethiopianRegions.map((region) => <option key={region}>{region}</option>)}
+              </select>
+              <ChevronDown width={14} height={14} className="pointer-events-none absolute right-2.5 top-1/2 mt-[3px] -translate-y-1/2 text-muted" />
+            </span>
+          </label>
           <label className={label}>Registration / CSO License No.<input required value={form.license} onChange={set("license")} placeholder="e.g., CSO-ET-48219" className={field} /></label>
           <label className={label}>Contact Phone<input required type="tel" value={form.phone} onChange={set("phone")} placeholder="+251 11 000 0000" className={field} /></label>
           <label className={label}>Official Email<input required type="email" value={form.email} onChange={set("email")} placeholder="contact@organization.org" className={field} /></label>

@@ -33,6 +33,7 @@ export type Application = {
   name: string;
   category: PartnerCategory;
   city: string;
+  region: string;
   phone: string;
   email: string;
   license: string;
@@ -49,7 +50,7 @@ export type Application = {
   sample?: boolean;
 };
 
-export type NewApplication = Pick<Application, "name" | "category" | "city" | "phone" | "email" | "license" | "languages" | "services">;
+export type NewApplication = Pick<Application, "name" | "category" | "city" | "region" | "phone" | "email" | "license" | "languages" | "services">;
 
 /* Frontend category labels <-> backend category ids */
 const categoryToApi: Record<PartnerCategory, string> = {
@@ -83,8 +84,10 @@ export function partnerToInstitution(a: Application): Institution {
     summary: a.services.length > 160 ? `${a.services.slice(0, 157)}…` : a.services,
     description: a.services,
     coverage: a.city,
-    region: a.city.split(" (")[0],
+    region: a.region || "Region not specified",
+    regions: a.region ? [a.region] : [],
     city: a.city.split(" (")[0],
+    languages: a.languages.split(/[,;]/).map((language) => language.trim()).filter(Boolean),
     status: "Verified partner • Contact details provided by the organization",
     orgType: `${m.short} partner organization`,
     orgTypeDetail: "Joined the Mela directory through the partner application and admin review process.",
@@ -117,6 +120,7 @@ type ApiApplication = {
   organization_name: string;
   primary_category: string;
   city_region: string;
+  region?: string;
   contact_phone?: string;
   official_email?: string;
   registration_number?: string;
@@ -132,6 +136,7 @@ function fromApiApplication(a: ApiApplication): Application {
     name: a.organization_name,
     category: categoryFromApi(a.primary_category),
     city: a.city_region,
+    region: a.region ?? "",
     phone: a.contact_phone ?? "",
     email: a.official_email ?? "",
     license: a.registration_number ?? (seeded ? "Documented public mandate" : ""),
@@ -147,12 +152,13 @@ function fromApiApplication(a: ApiApplication): Application {
 
 type ApiInstitution = {
   id: string; name: string; categories: string[]; summary: string; description: string; coverage: string;
-  languages?: string[]; source?: string; contact?: Record<string, string>;
+  regions?: string[]; cities?: string[]; languages?: string[]; source?: string; contact?: Record<string, string>;
 };
 
 function partnerFromDirectory(i: ApiInstitution): Institution {
   return partnerToInstitution({
-    id: i.id, institutionId: i.id, name: i.name, category: categoryFromApi(i.categories[0]), city: i.coverage,
+    id: i.id, institutionId: i.id, name: i.name, category: categoryFromApi(i.categories[0]),
+    city: i.cities?.[0] ?? i.coverage, region: i.regions?.[0] ?? "",
     phone: i.contact?.telephone_hotline ?? "", email: i.contact?.website_email ?? "", license: "Verified by Mela admin",
     languages: (i.languages ?? []).join(", "), services: i.description, submittedAt: 0, status: "approved",
   });
@@ -251,7 +257,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
   const apply = useCallback(async (a: NewApplication) => {
     const r = await api<{ application_id: string }>("/partners/applications", {
       json: {
-        organization_name: a.name, primary_category: categoryToApi[a.category], city_region: a.city,
+        organization_name: a.name, primary_category: categoryToApi[a.category], city_region: a.city, region: a.region,
         registration_number: a.license, contact_phone: a.phone, official_email: a.email,
         languages: a.languages.split(",").map((l) => l.trim()).filter(Boolean), services_description: a.services,
       },

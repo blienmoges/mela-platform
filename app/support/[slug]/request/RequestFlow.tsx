@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowLeft, ArrowRight, CheckCircle, ChevronDown, Shield } from "@/components/icons";
-import type { Institution, SupportId } from "@/lib/institutions";
+import { ethiopianRegions, type Institution, type SupportId } from "@/lib/institutions";
 import { useReferrals, type Referral } from "@/lib/referrals";
 import { regionToApi, supportsToApi } from "@/lib/api";
 
@@ -15,7 +15,7 @@ const services = [
   "Economic empowerment",
   "Remote assistance",
 ];
-const regions = ["Addis Ababa", "Amhara", "Oromia", "Tigray", "Sidama", "SNNPR", "Somali", "Afar", "Other / prefer not to say"];
+const regions = [...ethiopianRegions, "Other / prefer not to say"];
 const languages = ["Amharic (አማርኛ)", "English", "Afaan Oromoo", "Tigrinya"];
 
 const serviceFor: Record<string, string> = {

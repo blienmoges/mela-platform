@@ -213,7 +213,7 @@ def test_admin_partner_approval_publishes_to_directory(client):
 
     from mela_backend.config import settings
     app = client.post(f"{API}/partners/applications", json={
-        "organization_name": "Selam Women's Legal Aid", "primary_category": "legal", "city_region": "Addis Ababa (Bole Sub-city)",
+        "organization_name": "Selam Women's Legal Aid", "primary_category": "legal", "city_region": "Hawassa", "region": "Sidama",
         "registration_number": "CSO-ET-48219", "contact_phone": "+251 11 000 0000", "official_email": "contact@example.org",
         "languages": ["am", "en", "om"], "services_description": "Free confidential legal consultation. Court accompaniment."}).json()
     creds_ = _j.loads((settings.data_dir / "demo_admin.json").read_text())
@@ -223,9 +223,12 @@ def test_admin_partner_approval_publishes_to_directory(client):
     assert client.get(f"{API}/admin/partners").status_code == 422 or client.get(f"{API}/admin/partners").status_code == 401
     lst = client.get(f"{API}/admin/partners", headers=ah).json()
     assert lst["counts"]["pending_approval"] >= 1
+    pending = next(item for item in lst["items"] if item["application_id"] == app["application_id"])
+    assert pending["region"] == "Sidama"
     ok = client.post(f"{API}/admin/partners/{app['application_id']}/approve", headers=ah, json={"internal_note": "verified"}).json()
     d = client.get(f"{API}/directory/institutions/{ok['institution_id']}").json()
     assert d["name"] == "Selam Women's Legal Aid"
+    assert d["regions"] == ["Sidama"] and d["cities"] == ["Hawassa"]
     client.post(f"{API}/admin/resources", headers=ah, json={"title": "Safety Planning Checklist", "type": "guide",
                                                              "description": "Practical steps"})
     assert any(r["title"] == "Safety Planning Checklist" for r in client.get(f"{API}/resources").json())

@@ -2,12 +2,26 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { institutions, categoryLabel, type Institution } from "@/lib/institutions";
+import {
+  institutions,
+  categoryLabel,
+  ethiopianRegions,
+  ethiopianRegionalCapitals,
+  type Institution,
+} from "@/lib/institutions";
 import { ArrowRight, ChevronDown, Search, Tag } from "@/components/icons";
 import { useAdmin } from "@/lib/admin";
 
 const cats = ["All Categories", ...Array.from(new Set(Object.values(categoryLabel)))];
-const languages = ["Any Language", "Amharic", "English", "Afaan Oromoo", "Tigrinya"];
+const baseLanguages = ["Amharic", "English", "Afaan Oromoo", "Tigrinya"];
+const anyLanguage = "Any Language";
+const allRegions = "All Regions";
+const allCities = "All Cities";
+const regionOptions = [allRegions, ...ethiopianRegions];
+const matchesRegion = (inst: Institution, region: string) =>
+  region === allRegions || (inst.regions ?? [inst.region]).includes(region);
+const normalizeLanguage = (language: string) =>
+  language.trim().toLowerCase().replace(/\s+/g, " ").replace("afaan oromo", "afaan oromoo");
 
 type Sort = "relevance" | "name";
 
@@ -62,35 +76,50 @@ function Card({ inst }: { inst: Institution }) {
 export function Directory() {
   const { approvedPartners } = useAdmin();
   const all = useMemo(() => [...institutions, ...approvedPartners], [approvedPartners]);
-  const regions = useMemo(() => ["All Regions", ...Array.from(new Set(all.map((i) => i.region)))], [all]);
-  const cities = useMemo(() => ["All Cities", ...Array.from(new Set(all.map((i) => i.city)))], [all]);
+  const languageOptions = useMemo(() => [
+    anyLanguage,
+    ...Array.from(new Set([...baseLanguages, ...all.flatMap((inst) => inst.languages ?? [])]))
+      .sort((a, b) => a.localeCompare(b)),
+  ], [all]);
   const [query, setQuery] = useState("");
-  const [region, setRegion] = useState(regions[0]);
-  const [city, setCity] = useState(cities[0]);
+  const [region, setRegion] = useState(allRegions);
+  const [city, setCity] = useState(allCities);
   const [category, setCategory] = useState(cats[0]);
-  const [language, setLanguage] = useState(languages[0]);
+  const [language, setLanguage] = useState(anyLanguage);
   const [remoteOnly, setRemoteOnly] = useState(false);
   const [accessible, setAccessible] = useState(false);
   const [sort, setSort] = useState<Sort>("relevance");
+  const cities = useMemo(() => {
+    const capitals = ethiopianRegionalCapitals
+      .filter((entry) => region === allRegions || entry.region === region)
+      .map((entry) => entry.city);
+    const listedCities = all
+      .filter((inst) => matchesRegion(inst, region) && inst.city !== "Multiple")
+      .map((inst) => inst.city);
+    return [
+      allCities,
+      ...Array.from(new Set([...capitals, ...listedCities])).sort((a, b) => a.localeCompare(b)),
+    ];
+  }, [all, region]);
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
     const list = all.filter((i) => {
-      if (q && !`${i.name} ${i.summary} ${i.category}`.toLowerCase().includes(q)) return false;
-      if (region !== "All Regions" && i.region !== region) return false;
-      if (city !== "All Cities" && i.city !== city) return false;
+      if (q && !`${i.name} ${i.summary} ${i.category} ${i.city} ${i.region} ${i.coverage} ${i.languages?.join(" ") ?? ""} ${i.services.join(" ")}`.toLowerCase().includes(q)) return false;
+      if (!matchesRegion(i, region)) return false;
+      if (city !== allCities && i.city !== city) return false;
       if (category !== "All Categories" && categoryLabel[i.category] !== category) return false;
+      if (language !== anyLanguage && !i.languages?.some((supported) => normalizeLanguage(supported) === normalizeLanguage(language))) return false;
       if (remoteOnly && !i.remote) return false;
-      // Accessibility details are not yet documented for any listing.
-      if (accessible) return false;
+      if (accessible && i.accessible !== true) return false;
       return true;
     });
     return sort === "name" ? [...list].sort((a, b) => a.name.localeCompare(b.name)) : list;
-  }, [all, query, region, city, category, remoteOnly, accessible, sort]);
+  }, [all, query, region, city, category, language, remoteOnly, accessible, sort]);
 
   const clear = () => {
-    setQuery(""); setRegion(regions[0]); setCity(cities[0]); setCategory(cats[0]);
-    setLanguage(languages[0]); setRemoteOnly(false); setAccessible(false);
+    setQuery(""); setRegion(allRegions); setCity(allCities); setCategory(cats[0]);
+    setLanguage(anyLanguage); setRemoteOnly(false); setAccessible(false);
   };
 
   return (
@@ -113,10 +142,13 @@ export function Directory() {
               />
             </span>
           </label>
-          <Select label="Region" value={region} onChange={setRegion} options={regions} />
+          <Select label="Region" value={region} onChange={(value) => { setRegion(value); setCity(allCities); }} options={regionOptions} />
           <Select label="City" value={city} onChange={setCity} options={cities} />
+          <p className="-mt-3 text-[10px] text-muted">
+            Includes regional capitals; results appear only when a provider is listed for that city.
+          </p>
           <Select label="Support category" value={category} onChange={setCategory} options={cats} />
-          <Select label="Preferred language" value={language} onChange={setLanguage} options={languages} />
+          <Select label="Preferred language" value={language} onChange={setLanguage} options={languageOptions} />
           <fieldset>
             <legend className="text-[12px] font-semibold">Additional options</legend>
             <label className="mt-2 flex items-center gap-2 text-[12px] text-muted">

@@ -34,7 +34,7 @@ export function Approvals() {
   const rows = applications.filter((a) => {
     if (filter !== "all" && a.status !== filter) return false;
     const q = query.trim().toLowerCase();
-    return !q || `${a.name} ${a.email} ${a.city} ${a.category}`.toLowerCase().includes(q);
+    return !q || `${a.name} ${a.email} ${a.city} ${a.region} ${a.category}`.toLowerCase().includes(q);
   });
 
   const stat = (label: string, n: number, icon: React.ReactNode, tone: string) => (
@@ -101,7 +101,7 @@ export function Approvals() {
                     <span className="block text-[12px] text-muted">{a.email || "Contact details not yet confirmed"}</span>
                   </td>
                   <td className="px-4 py-3">{shortCategory(a.category)}</td>
-                  <td className="px-4 py-3">{a.city.split(" (")[0]}</td>
+                  <td className="px-4 py-3">{a.city.split(" (")[0]}{a.region ? ` • ${a.region}` : ""}</td>
                   <td className="px-4 py-3">{a.submittedAt ? fmtDate(a.submittedAt) : "Directory listing"}</td>
                   <td className="px-4 py-3"><StatusBadge status={a.status} /></td>
                   <td className="px-4 py-3">

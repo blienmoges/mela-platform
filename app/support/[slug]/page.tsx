@@ -38,7 +38,18 @@ export default async function InstitutionPage({ params }: PageProps<"/support/[s
                   Verified directory listing • Secure referral through Mela
                 </span>
               </div>
-              <span className="text-[11px] text-muted">Source: Public organizational mandate</span>
+              {inst.sources?.length ? (
+                <div className="text-right text-[11px] text-muted">
+                  <span className="block">Public sources:</span>
+                  {inst.sources.map((source) => (
+                    <a key={source.href} href={source.href} target="_blank" rel="noopener noreferrer" className="ml-2 text-plum-800 underline">
+                      {source.label}
+                    </a>
+                  ))}
+                </div>
+              ) : (
+                <span className="text-[11px] text-muted">Source: Public organizational mandate</span>
+              )}
             </div>
             <h1 className="mt-4 text-2xl font-bold tracking-tight md:text-3xl">{inst.name}</h1>
             <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted">

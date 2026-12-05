@@ -51,7 +51,8 @@ export function PartnerDetail({ params }: { params: Promise<{ id: string }> }) {
           </div>
           <dl className="mt-5 grid gap-4 border-y border-lilac-200 py-5 sm:grid-cols-2">
             {field("Support Category", a.category)}
-            {field("City / Region", a.city)}
+            {field("City", a.city)}
+            {field("Region", a.region)}
             {field("Contact Phone", a.phone)}
             {field("Contact Email", a.email)}
             {field("Registration / License No.", a.license)}

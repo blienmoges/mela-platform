@@ -103,6 +103,7 @@ class PartnerApplication(BaseModel):
     organization_name: str = Field(..., min_length=2, max_length=200)
     primary_category: Literal["healthcare", "legal", "psychosocial", "protection", "shelter", "economic", "rehabilitation", "remote"]
     city_region: str = Field(..., max_length=120, description="e.g. Addis Ababa (Bole Sub-city)")
+    region: str | None = Field(None, max_length=80)
     registration_number: str = Field(..., max_length=100, description="Registration / CSO license no.")
     contact_phone: str = Field(..., max_length=40)
     official_email: str = Field(..., max_length=200)
