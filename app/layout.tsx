@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Geist, Noto_Sans_Ethiopic } from "next/font/google";
+import "leaflet/dist/leaflet.css";
 import "./globals.css";
 import { ReferralProvider } from "@/lib/referrals";
 import { ReportProvider } from "./report/ReportContext";

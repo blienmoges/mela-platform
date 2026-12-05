@@ -15,8 +15,8 @@ export default function SupportPage() {
             <div>
               <h1 className="text-3xl font-bold tracking-tight">Find the support you need.</h1>
               <p className="mt-2 max-w-2xl text-sm text-muted">
-                Public directory of documented Ethiopian support institutions. Select region and
-                preferences manually — Mela never requests GPS access.
+                Public directory of documented Ethiopian support institutions. Filter by region and
+                preferences, or choose Near me to temporarily use your location. It is not saved.
               </p>
             </div>
             <p className="text-[12px] text-muted">Verified directory • Secure referrals through Mela</p>
