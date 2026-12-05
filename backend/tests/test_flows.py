@@ -283,3 +283,16 @@ def test_did_you_get_help_outcome(client):
     assert out["outcome"] == "no" and all(a["id"] != "ewla" for a in out["alternatives"])
     assert client.get(f"{API}/me", headers=h).json()["referrals"][0]["outcome"] == "no"
     assert "help_received" in client.get(f"{API}/insights/summary").json()
+
+
+def test_every_directory_institution_can_receive_referrals():
+    """Every institution listed in the frontend directory (synced by scripts/sync-institutions.cjs)
+    must exist in the backend, or a survivor who picks it has her referral refused."""
+    import json
+    from pathlib import Path
+
+    from mela_backend.content import INSTITUTIONS
+
+    listed = json.loads((Path(__file__).parents[1] / "src/mela_backend/regional_institutions.json").read_text())
+    known = {i["id"] for i in INSTITUTIONS}
+    assert [i["id"] for i in listed if i["id"] not in known] == []

@@ -240,6 +240,37 @@ INSTITUTIONS = [
     },
 ]
 
+def _regional_institutions() -> list[dict]:
+    """Regional offices and centres listed in the frontend directory (lib/institutions.ts),
+    exported by scripts/sync-institutions.cjs. Each is based on the national entry it extends,
+    so every institution a survivor can pick can also receive her referral."""
+    import json
+    from pathlib import Path
+
+    file = Path(__file__).with_name("regional_institutions.json")
+    if not file.exists():
+        return []
+    known = {i["id"]: i for i in INSTITUTIONS}
+    extra = []
+    for r in json.loads(file.read_text(encoding="utf-8")):
+        base = known.get(r["base"]) if r.get("base") else None
+        if r["id"] in known or base is None:
+            continue
+        inst = {k: v for k, v in base.items() if k not in ("contact", "verification")}
+        inst.update(
+            id=r["id"], name=r["name"], summary=r["summary"], description=r["description"],
+            services=r["services"], coverage=r["coverage"], regions=r["regions"], cities=r["cities"],
+            remote=r["remote"], related=[base["id"]], source=r["source"],
+            categories=r["categories"] or base["categories"],
+        )
+        if r.get("languages"):
+            inst["languages"] = r["languages"]
+        extra.append(inst)
+    return extra
+
+
+INSTITUTIONS += _regional_institutions()
+
 for _i in INSTITUTIONS:
     _i.setdefault("contact", dict(_UNCONFIRMED))
     _i.setdefault("referral_api_connected", False)

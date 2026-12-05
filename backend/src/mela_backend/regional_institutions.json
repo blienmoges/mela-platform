@@ -1,0 +1,1157 @@
+[
+ {
+  "id": "ewla",
+  "name": "Ethiopian Women Lawyers Association (EWLA)",
+  "base": "menelik-ii",
+  "categories": [
+   "legal"
+  ],
+  "summary": "Legal aid, rights advocacy, and legal consultation for women and survivors of gender-based violence.",
+  "description": "An Ethiopian non-governmental women's rights organization providing legal aid, legal education, and advocacy for women and girls experiencing gender-based violence.",
+  "services": [
+   "Free legal advice and rights information for women",
+   "Legal aid and representation support in family and GBV-related matters",
+   "Guidance on legal procedures and protection pathways"
+  ],
+  "coverage": "Addis Ababa & Regional Chapters",
+  "regions": [
+   "Addis Ababa",
+   "Afar",
+   "Amhara",
+   "Benishangul-Gumuz",
+   "Central Ethiopia",
+   "Dire Dawa",
+   "Gambela",
+   "Harari",
+   "Oromia",
+   "Sidama",
+   "Somali",
+   "South Ethiopia",
+   "South West Ethiopia Peoples",
+   "Tigray"
+  ],
+  "cities": [
+   "Addis Ababa"
+  ],
+  "languages": [
+   "Amharic",
+   "Afaan Oromoo",
+   "Tigrinya"
+  ],
+  "remote": true,
+  "source": "EWLA regional offices; EWLA 7711 hotline languages (UNFPA)"
+ },
+ {
+  "id": "menelik-ii",
+  "name": "Menelik II Hospital One-Stop Centre",
+  "base": "gandhi",
+  "categories": [
+   "healthcare",
+   "psychosocial"
+  ],
+  "summary": "Integrated GBV medical treatment, emergency healthcare, and coordinated support services.",
+  "description": "Integrated GBV medical treatment, emergency healthcare, and coordinated support services.",
+  "services": [
+   "Emergency medical treatment and post-exposure care",
+   "Medical documentation at the survivor's request",
+   "Coordinated psychosocial and legal referral"
+  ],
+  "coverage": "Addis Ababa",
+  "regions": [
+   "Addis Ababa"
+  ],
+  "cities": [
+   "Addis Ababa"
+  ],
+  "languages": null,
+  "remote": false,
+  "source": "Public organizational mandate"
+ },
+ {
+  "id": "gandhi",
+  "name": "Gandhi Memorial Hospital One-Stop Centre",
+  "base": "menelik-ii",
+  "categories": [
+   "healthcare",
+   "psychosocial"
+  ],
+  "summary": "Integrated GBV healthcare, reproductive medical care, and survivor support.",
+  "description": "Integrated GBV healthcare, reproductive medical care, and survivor support.",
+  "services": [
+   "Reproductive and maternal healthcare",
+   "GBV medical care and counselling referral",
+   "Coordinated survivor support"
+  ],
+  "coverage": "Addis Ababa",
+  "regions": [
+   "Addis Ababa"
+  ],
+  "cities": [
+   "Addis Ababa"
+  ],
+  "languages": null,
+  "remote": false,
+  "source": "Public organizational mandate"
+ },
+ {
+  "id": "enws",
+  "name": "Ethiopian Network of Women Shelters (ENWS)",
+  "base": "awsad",
+  "categories": [
+   "shelter",
+   "psychosocial",
+   "economic",
+   "protection"
+  ],
+  "summary": "Shelter coordination, protection, psychosocial counselling, and economic empowerment.",
+  "description": "Shelter coordination, protection, psychosocial counselling, and economic empowerment.",
+  "services": [
+   "Safe shelter coordination",
+   "Psychosocial counselling",
+   "Economic empowerment and reintegration support"
+  ],
+  "coverage": "National Network (Shelter locations confidential)",
+  "regions": [
+   "Addis Ababa",
+   "Afar",
+   "Amhara",
+   "Benishangul-Gumuz",
+   "Central Ethiopia",
+   "Dire Dawa",
+   "Gambela",
+   "Harari",
+   "Oromia",
+   "Sidama",
+   "Somali",
+   "South Ethiopia",
+   "South West Ethiopia Peoples",
+   "Tigray"
+  ],
+  "cities": [
+   "Multiple"
+  ],
+  "languages": null,
+  "remote": true,
+  "source": "Public organizational mandate"
+ },
+ {
+  "id": "awsad",
+  "name": "Association for Women's Sanctuary and Development (AWSAD)",
+  "base": "enws",
+  "categories": [
+   "shelter",
+   "rehabilitation",
+   "economic",
+   "psychosocial"
+  ],
+  "summary": "Safe shelter, holistic rehabilitation, and skills recovery support for survivors.",
+  "description": "Safe shelter, holistic rehabilitation, and skills recovery support for survivors.",
+  "services": [
+   "Temporary safe shelter",
+   "Holistic rehabilitation and counselling",
+   "Skills training and livelihood recovery"
+  ],
+  "coverage": "Addis Ababa & Regional (Addresses protected)",
+  "regions": [
+   "Addis Ababa",
+   "Afar",
+   "Amhara",
+   "Benishangul-Gumuz",
+   "Central Ethiopia",
+   "Dire Dawa",
+   "Gambela",
+   "Harari",
+   "Oromia",
+   "Sidama",
+   "Somali",
+   "South Ethiopia",
+   "South West Ethiopia Peoples",
+   "Tigray"
+  ],
+  "cities": [
+   "Addis Ababa"
+  ],
+  "languages": null,
+  "remote": false,
+  "source": "Public organizational mandate"
+ },
+ {
+  "id": "unhcr-newa",
+  "name": "UNHCR Ethiopia, WAT & NEWA",
+  "base": "ewla",
+  "categories": [
+   "protection",
+   "legal",
+   "shelter"
+  ],
+  "summary": "Refugee & displaced-population pathways (UNHCR), Tigray regional shelter & protection (WAT), and women's rights initiatives (NEWA).",
+  "description": "Refugee & displaced-population pathways (UNHCR), Tigray regional shelter & protection (WAT), and women's rights initiatives (NEWA).",
+  "services": [
+   "Refugee and displaced-population protection pathways",
+   "Regional shelter and protection",
+   "Women's rights advocacy"
+  ],
+  "coverage": "National & Regional",
+  "regions": [
+   "Addis Ababa",
+   "Afar",
+   "Amhara",
+   "Benishangul-Gumuz",
+   "Central Ethiopia",
+   "Dire Dawa",
+   "Gambela",
+   "Harari",
+   "Oromia",
+   "Sidama",
+   "Somali",
+   "South Ethiopia",
+   "South West Ethiopia Peoples",
+   "Tigray"
+  ],
+  "cities": [
+   "Multiple"
+  ],
+  "languages": null,
+  "remote": true,
+  "source": "Public organizational mandate"
+ },
+ {
+  "id": "women-social-affairs",
+  "name": "Regional Women & Social Affairs Offices",
+  "base": "ewla",
+  "categories": [
+   "protection",
+   "economic",
+   "rehabilitation"
+  ],
+  "summary": "Public regional offices coordinating GBV prevention, social support referrals, and women's protection services.",
+  "description": "Public regional offices coordinating GBV prevention, social support referrals, and women's protection services.",
+  "services": [
+   "GBV prevention coordination",
+   "Social support referrals",
+   "Women's protection services"
+  ],
+  "coverage": "Regional Bureaus across Ethiopia",
+  "regions": [
+   "Addis Ababa",
+   "Afar",
+   "Amhara",
+   "Benishangul-Gumuz",
+   "Central Ethiopia",
+   "Dire Dawa",
+   "Gambela",
+   "Harari",
+   "Oromia",
+   "Sidama",
+   "Somali",
+   "South Ethiopia",
+   "South West Ethiopia Peoples",
+   "Tigray"
+  ],
+  "cities": [
+   "Multiple"
+  ],
+  "languages": null,
+  "remote": false,
+  "source": "Public organizational mandate"
+ },
+ {
+  "id": "police-wcpu",
+  "name": "Police Women & Child Protection Units",
+  "base": "ewla",
+  "categories": [
+   "protection"
+  ],
+  "summary": "Law enforcement protection units. Contacted only if and when you choose — Mela never notifies police automatically.",
+  "description": "Law enforcement protection units. Contacted only if and when you choose — Mela never notifies police automatically.",
+  "services": [
+   "Filing a police report, if you choose",
+   "Protection orders and safety support",
+   "Coordination with one-stop centres"
+  ],
+  "coverage": "Addis Ababa & Regional",
+  "regions": [
+   "Addis Ababa",
+   "Afar",
+   "Amhara",
+   "Benishangul-Gumuz",
+   "Central Ethiopia",
+   "Dire Dawa",
+   "Gambela",
+   "Harari",
+   "Oromia",
+   "Sidama",
+   "Somali",
+   "South Ethiopia",
+   "South West Ethiopia Peoples",
+   "Tigray"
+  ],
+  "cities": [
+   "Addis Ababa"
+  ],
+  "languages": null,
+  "remote": false,
+  "source": "Public organizational mandate"
+ },
+ {
+  "id": "ewla-adama",
+  "name": "Ethiopian Women Lawyers Association (EWLA) — Adama Office",
+  "base": "ewla",
+  "categories": [
+   "legal"
+  ],
+  "summary": "Regional EWLA office offering legal aid and legal guidance to women and girls. Confirm local availability and contact arrangements before visiting.",
+  "description": "Regional EWLA office offering legal aid and legal guidance to women and girls. Confirm local availability and contact arrangements before visiting.",
+  "services": [
+   "Free legal advice and rights information for women",
+   "Legal aid and representation support",
+   "Guidance on legal procedures and protection pathways"
+  ],
+  "coverage": "Adama, Oromia",
+  "regions": [
+   "Oromia"
+  ],
+  "cities": [
+   "Adama"
+  ],
+  "languages": [
+   "Amharic",
+   "Afaan Oromoo",
+   "Tigrinya"
+  ],
+  "remote": true,
+  "source": "EWLA regional offices; EWLA 7711 hotline languages (UNFPA)"
+ },
+ {
+  "id": "ewla-hawassa",
+  "name": "Ethiopian Women Lawyers Association (EWLA) — Hawassa Office",
+  "base": "ewla",
+  "categories": [
+   "legal"
+  ],
+  "summary": "Regional EWLA office offering legal aid and legal guidance to women and girls. Confirm local availability and contact arrangements before visiting.",
+  "description": "Regional EWLA office offering legal aid and legal guidance to women and girls. Confirm local availability and contact arrangements before visiting.",
+  "services": [
+   "Free legal advice and rights information for women",
+   "Legal aid and representation support",
+   "Guidance on legal procedures and protection pathways"
+  ],
+  "coverage": "Hawassa, Sidama",
+  "regions": [
+   "Sidama"
+  ],
+  "cities": [
+   "Hawassa"
+  ],
+  "languages": [
+   "Amharic",
+   "Afaan Oromoo",
+   "Tigrinya"
+  ],
+  "remote": true,
+  "source": "EWLA regional offices; EWLA 7711 hotline languages (UNFPA)"
+ },
+ {
+  "id": "ewla-bahir-dar",
+  "name": "Ethiopian Women Lawyers Association (EWLA) — Bahir Dar Office",
+  "base": "ewla",
+  "categories": [
+   "legal"
+  ],
+  "summary": "Regional EWLA office offering legal aid and legal guidance to women and girls. Confirm local availability and contact arrangements before visiting.",
+  "description": "Regional EWLA office offering legal aid and legal guidance to women and girls. Confirm local availability and contact arrangements before visiting.",
+  "services": [
+   "Free legal advice and rights information for women",
+   "Legal aid and representation support",
+   "Guidance on legal procedures and protection pathways"
+  ],
+  "coverage": "Bahir Dar, Amhara",
+  "regions": [
+   "Amhara"
+  ],
+  "cities": [
+   "Bahir Dar"
+  ],
+  "languages": [
+   "Amharic",
+   "Afaan Oromoo",
+   "Tigrinya"
+  ],
+  "remote": true,
+  "source": "EWLA regional offices; EWLA 7711 hotline languages (UNFPA)"
+ },
+ {
+  "id": "ewla-gambella",
+  "name": "Ethiopian Women Lawyers Association (EWLA) — Gambella Office",
+  "base": "ewla",
+  "categories": [
+   "legal"
+  ],
+  "summary": "Regional EWLA office offering legal aid and legal guidance to women and girls. Confirm local availability and contact arrangements before visiting.",
+  "description": "Regional EWLA office offering legal aid and legal guidance to women and girls. Confirm local availability and contact arrangements before visiting.",
+  "services": [
+   "Free legal advice and rights information for women",
+   "Legal aid and representation support",
+   "Guidance on legal procedures and protection pathways"
+  ],
+  "coverage": "Gambella, Gambela",
+  "regions": [
+   "Gambela"
+  ],
+  "cities": [
+   "Gambella"
+  ],
+  "languages": [
+   "Amharic",
+   "Afaan Oromoo",
+   "Tigrinya"
+  ],
+  "remote": true,
+  "source": "EWLA regional offices; EWLA 7711 hotline languages (UNFPA)"
+ },
+ {
+  "id": "ewla-asosa",
+  "name": "Ethiopian Women Lawyers Association (EWLA) — Asosa Office",
+  "base": "ewla",
+  "categories": [
+   "legal"
+  ],
+  "summary": "Regional EWLA office offering legal aid and legal guidance to women and girls. Confirm local availability and contact arrangements before visiting.",
+  "description": "Regional EWLA office offering legal aid and legal guidance to women and girls. Confirm local availability and contact arrangements before visiting.",
+  "services": [
+   "Free legal advice and rights information for women",
+   "Legal aid and representation support",
+   "Guidance on legal procedures and protection pathways"
+  ],
+  "coverage": "Asosa, Benishangul-Gumuz",
+  "regions": [
+   "Benishangul-Gumuz"
+  ],
+  "cities": [
+   "Asosa"
+  ],
+  "languages": [
+   "Amharic",
+   "Afaan Oromoo",
+   "Tigrinya"
+  ],
+  "remote": true,
+  "source": "EWLA regional offices; EWLA 7711 hotline languages (UNFPA)"
+ },
+ {
+  "id": "ewla-jijiga",
+  "name": "Ethiopian Women Lawyers Association (EWLA) — Jijiga Office",
+  "base": "ewla",
+  "categories": [
+   "legal"
+  ],
+  "summary": "Regional EWLA office offering legal aid and legal guidance to women and girls. Confirm local availability and contact arrangements before visiting.",
+  "description": "Regional EWLA office offering legal aid and legal guidance to women and girls. Confirm local availability and contact arrangements before visiting.",
+  "services": [
+   "Free legal advice and rights information for women",
+   "Legal aid and representation support",
+   "Guidance on legal procedures and protection pathways"
+  ],
+  "coverage": "Jijiga, Somali",
+  "regions": [
+   "Somali"
+  ],
+  "cities": [
+   "Jijiga"
+  ],
+  "languages": [
+   "Amharic",
+   "Afaan Oromoo",
+   "Tigrinya"
+  ],
+  "remote": true,
+  "source": "EWLA regional offices; EWLA 7711 hotline languages (UNFPA)"
+ },
+ {
+  "id": "ewla-semera",
+  "name": "Ethiopian Women Lawyers Association (EWLA) — Semera Office",
+  "base": "ewla",
+  "categories": [
+   "legal"
+  ],
+  "summary": "Regional EWLA office offering legal aid and legal guidance to women and girls. Confirm local availability and contact arrangements before visiting.",
+  "description": "Regional EWLA office offering legal aid and legal guidance to women and girls. Confirm local availability and contact arrangements before visiting.",
+  "services": [
+   "Free legal advice and rights information for women",
+   "Legal aid and representation support",
+   "Guidance on legal procedures and protection pathways"
+  ],
+  "coverage": "Semera, Afar",
+  "regions": [
+   "Afar"
+  ],
+  "cities": [
+   "Semera"
+  ],
+  "languages": [
+   "Amharic",
+   "Afaan Oromoo",
+   "Tigrinya"
+  ],
+  "remote": true,
+  "source": "EWLA regional offices; EWLA 7711 hotline languages (UNFPA)"
+ },
+ {
+  "id": "ewla-dire-dawa",
+  "name": "Ethiopian Women Lawyers Association (EWLA) — Dire Dawa Office",
+  "base": "ewla",
+  "categories": [
+   "legal"
+  ],
+  "summary": "Regional EWLA office offering legal aid and legal guidance to women and girls. Confirm local availability and contact arrangements before visiting.",
+  "description": "Regional EWLA office offering legal aid and legal guidance to women and girls. Confirm local availability and contact arrangements before visiting.",
+  "services": [
+   "Free legal advice and rights information for women",
+   "Legal aid and representation support",
+   "Guidance on legal procedures and protection pathways"
+  ],
+  "coverage": "Dire Dawa, Dire Dawa",
+  "regions": [
+   "Dire Dawa"
+  ],
+  "cities": [
+   "Dire Dawa"
+  ],
+  "languages": [
+   "Amharic",
+   "Afaan Oromoo",
+   "Tigrinya"
+  ],
+  "remote": true,
+  "source": "EWLA regional offices; EWLA 7711 hotline languages (UNFPA)"
+ },
+ {
+  "id": "awsad-hawassa",
+  "name": "AWSAD Safe House — Hawassa",
+  "base": "awsad",
+  "categories": [
+   "shelter",
+   "rehabilitation",
+   "economic",
+   "psychosocial"
+  ],
+  "summary": "Survivor-centered shelter and rehabilitation for women and children affected by gender-based violence.",
+  "description": "Survivor-centered shelter and rehabilitation for women and children affected by gender-based violence.",
+  "services": [
+   "Safe accommodation",
+   "Medical, legal and psychosocial support",
+   "Counselling, skills training and reintegration support"
+  ],
+  "coverage": "Hawassa, Sidama and surrounding areas • Shelter address confidential",
+  "regions": [
+   "Sidama"
+  ],
+  "cities": [
+   "Hawassa"
+  ],
+  "languages": null,
+  "remote": false,
+  "source": "AWSAD safe house in Hawassa (UNFPA, 2026); AWSAD safe house services (UNFPA, 2024)"
+ },
+ {
+  "id": "awsad-adama",
+  "name": "AWSAD Safe House — Adama",
+  "base": "awsad",
+  "categories": [
+   "shelter",
+   "rehabilitation",
+   "economic",
+   "psychosocial"
+  ],
+  "summary": "AWSAD shelter providing safe accommodation and survivor support, documented as part of its regional shelter network.",
+  "description": "AWSAD shelter providing safe accommodation and survivor support, documented as part of its regional shelter network.",
+  "services": [
+   "Safe accommodation",
+   "Counselling and rehabilitation support",
+   "Skills training and reintegration support"
+  ],
+  "coverage": "Adama, Oromia • Shelter address confidential",
+  "regions": [
+   "Oromia"
+  ],
+  "cities": [
+   "Adama"
+  ],
+  "languages": null,
+  "remote": false,
+  "source": "AWSAD shelters in Adama and Kombolcha (UN Women, 2024)"
+ },
+ {
+  "id": "awsad-kombolcha",
+  "name": "AWSAD Safe House — Kombolcha",
+  "base": "awsad",
+  "categories": [
+   "shelter",
+   "rehabilitation",
+   "economic",
+   "psychosocial"
+  ],
+  "summary": "Safe house for survivors of gender-based and conflict-related sexual violence, established with UN Women support.",
+  "description": "Safe house for survivors of gender-based and conflict-related sexual violence, established with UN Women support.",
+  "services": [
+   "Safe accommodation and survivor support",
+   "Rehabilitation and reintegration services",
+   "Economic opportunity and community-based support"
+  ],
+  "coverage": "Kombolcha, Amhara • Shelter address confidential",
+  "regions": [
+   "Amhara"
+  ],
+  "cities": [
+   "Kombolcha"
+  ],
+  "languages": null,
+  "remote": false,
+  "source": "Kombolcha shelter launch (United Nations Ethiopia, 2024)"
+ },
+ {
+  "id": "awsad-semera",
+  "name": "AWSAD Emergency Safe House — Semera",
+  "base": "awsad",
+  "categories": [
+   "shelter",
+   "rehabilitation",
+   "economic",
+   "psychosocial"
+  ],
+  "summary": "Emergency shelter established to provide protection, rehabilitation and reintegration support for women and girls affected by violence.",
+  "description": "Emergency shelter established to provide protection, rehabilitation and reintegration support for women and girls affected by violence.",
+  "services": [
+   "Safe accommodation and emergency protection",
+   "Counselling and medical and legal care",
+   "Rehabilitation and reintegration support"
+  ],
+  "coverage": "Semera, Afar • Shelter address confidential",
+  "regions": [
+   "Afar"
+  ],
+  "cities": [
+   "Semera"
+  ],
+  "languages": null,
+  "remote": false,
+  "source": "Semera emergency shelter (United Nations Ethiopia, 2021)"
+ },
+ {
+  "id": "adama-one-stop",
+  "name": "Adama Hospital One-Stop Centre",
+  "base": "menelik-ii",
+  "categories": [
+   "healthcare",
+   "psychosocial"
+  ],
+  "summary": "One-Stop Centre documented by UNICEF as part of Oromia's integrated response services for survivors of sexual violence.",
+  "description": "One-Stop Centre documented by UNICEF as part of Oromia's integrated response services for survivors of sexual violence.",
+  "services": [
+   "Medical and medico-legal services",
+   "Psychosocial support and counselling",
+   "Legal aid and referrals to other support services"
+  ],
+  "coverage": "Adama, Oromia",
+  "regions": [
+   "Oromia"
+  ],
+  "cities": [
+   "Adama"
+  ],
+  "languages": null,
+  "remote": false,
+  "source": "Oromia One-Stop Centres (UNICEF Ethiopia, 2019)"
+ },
+ {
+  "id": "shashamane-one-stop",
+  "name": "Shashamane One-Stop Centre",
+  "base": "menelik-ii",
+  "categories": [
+   "healthcare",
+   "psychosocial"
+  ],
+  "summary": "One-Stop Centre documented by UNICEF as part of Oromia's integrated response services for survivors of sexual violence.",
+  "description": "One-Stop Centre documented by UNICEF as part of Oromia's integrated response services for survivors of sexual violence.",
+  "services": [
+   "Medical and medico-legal services",
+   "Psychosocial support and counselling",
+   "Legal aid and referrals to other support services"
+  ],
+  "coverage": "Shashamane, Oromia",
+  "regions": [
+   "Oromia"
+  ],
+  "cities": [
+   "Shashamane"
+  ],
+  "languages": null,
+  "remote": false,
+  "source": "Oromia One-Stop Centres (UNICEF Ethiopia, 2019)"
+ },
+ {
+  "id": "jimma-one-stop",
+  "name": "Jimma One-Stop Centre",
+  "base": "menelik-ii",
+  "categories": [
+   "healthcare",
+   "psychosocial"
+  ],
+  "summary": "One-Stop Centre documented by UNICEF as part of Oromia's integrated response services for survivors of sexual violence.",
+  "description": "One-Stop Centre documented by UNICEF as part of Oromia's integrated response services for survivors of sexual violence.",
+  "services": [
+   "Medical and medico-legal services",
+   "Psychosocial support and counselling",
+   "Legal aid and referrals to other support services"
+  ],
+  "coverage": "Jimma, Oromia",
+  "regions": [
+   "Oromia"
+  ],
+  "cities": [
+   "Jimma"
+  ],
+  "languages": null,
+  "remote": false,
+  "source": "Oromia One-Stop Centres (UNICEF Ethiopia, 2019)"
+ },
+ {
+  "id": "dilla-one-stop",
+  "name": "Dilla University Referral Hospital One-Stop Centre",
+  "base": "menelik-ii",
+  "categories": [
+   "healthcare",
+   "psychosocial"
+  ],
+  "summary": "Integrated One-Stop Centre providing medical, legal, counselling and protection services for survivors of gender-based violence.",
+  "description": "Integrated One-Stop Centre providing medical, legal, counselling and protection services for survivors of gender-based violence.",
+  "services": [
+   "Medico-legal care and medical treatment",
+   "Counselling and psychosocial support",
+   "Protection services and referrals"
+  ],
+  "coverage": "Dilla, South Ethiopia",
+  "regions": [
+   "South Ethiopia"
+  ],
+  "cities": [
+   "Dilla"
+  ],
+  "languages": null,
+  "remote": false,
+  "source": "Dilla One-Stop Centre (UNFPA Ethiopia, 2024); Dilla centre services (UNFPA Ethiopia, 2022)"
+ },
+ {
+  "id": "assosa-one-stop",
+  "name": "Assosa Hospital One-Stop Centre",
+  "base": "menelik-ii",
+  "categories": [
+   "healthcare",
+   "psychosocial"
+  ],
+  "summary": "Integrated hospital-based One-Stop Centre supporting survivors of gender-based violence.",
+  "description": "Integrated hospital-based One-Stop Centre supporting survivors of gender-based violence.",
+  "services": [
+   "Health and psychosocial care",
+   "Police and justice services",
+   "Coordinated protection and support"
+  ],
+  "coverage": "Asosa, Benishangul-Gumuz",
+  "regions": [
+   "Benishangul-Gumuz"
+  ],
+  "cities": [
+   "Asosa"
+  ],
+  "languages": null,
+  "remote": false,
+  "source": "Assosa Hospital One-Stop Centre (UNFPA Ethiopia, 2026)"
+ },
+ {
+  "id": "gambella-one-stop",
+  "name": "Gambella General Hospital One-Stop Centre",
+  "base": "menelik-ii",
+  "categories": [
+   "healthcare",
+   "psychosocial"
+  ],
+  "summary": "Integrated One-Stop Centre at Gambella General Hospital providing services to survivors of gender-based violence.",
+  "description": "Integrated One-Stop Centre at Gambella General Hospital providing services to survivors of gender-based violence.",
+  "services": [
+   "Medical care",
+   "Psychosocial support",
+   "Legal and protection services"
+  ],
+  "coverage": "Gambella",
+  "regions": [
+   "Gambela"
+  ],
+  "cities": [
+   "Gambella"
+  ],
+  "languages": null,
+  "remote": false,
+  "source": "Gambella General Hospital One-Stop Centre (UNFPA Ethiopia, 2025)"
+ },
+ {
+  "id": "wolaita-sodo-one-stop",
+  "name": "Wolaita Sodo University Hospital One-Stop Centre",
+  "base": "menelik-ii",
+  "categories": [
+   "healthcare",
+   "psychosocial"
+  ],
+  "summary": "Integrated survivor-centered One-Stop Centre for gender-based violence cases.",
+  "description": "Integrated survivor-centered One-Stop Centre for gender-based violence cases.",
+  "services": [
+   "Survivor-centered GBV care and coordinated support"
+  ],
+  "coverage": "Wolaita Sodo, South Ethiopia",
+  "regions": [
+   "South Ethiopia"
+  ],
+  "cities": [
+   "Wolaita Sodo"
+  ],
+  "languages": null,
+  "remote": false,
+  "source": "Wolaita Sodo University Hospital One-Stop Centre (UNFPA Ethiopia, 2025)"
+ },
+ {
+  "id": "dessie-one-stop",
+  "name": "Dessie One-Stop Centre",
+  "base": "menelik-ii",
+  "categories": [
+   "healthcare",
+   "psychosocial"
+  ],
+  "summary": "One-Stop Centre providing integrated services for survivors of gender-based violence.",
+  "description": "One-Stop Centre providing integrated services for survivors of gender-based violence.",
+  "services": [
+   "Medical care",
+   "Legal aid and psychosocial services",
+   "Referrals to shelter and livelihood support"
+  ],
+  "coverage": "Dessie, Amhara",
+  "regions": [
+   "Amhara"
+  ],
+  "cities": [
+   "Dessie"
+  ],
+  "languages": null,
+  "remote": false,
+  "source": "Dessie One-Stop Centre (ReliefWeb, 2022)"
+ },
+ {
+  "id": "dubti-one-stop",
+  "name": "Dubti General Hospital One-Stop Centre",
+  "base": "menelik-ii",
+  "categories": [
+   "healthcare",
+   "psychosocial"
+  ],
+  "summary": "Hospital-based One-Stop Centre for survivors of sexual and gender-based violence.",
+  "description": "Hospital-based One-Stop Centre for survivors of sexual and gender-based violence.",
+  "services": [
+   "Medical care",
+   "Mental health and psychosocial support",
+   "Legal assistance and referrals"
+  ],
+  "coverage": "Dubti, Afar",
+  "regions": [
+   "Afar"
+  ],
+  "cities": [
+   "Dubti"
+  ],
+  "languages": null,
+  "remote": false,
+  "source": "Dubti One-Stop Centre (Amref Health Africa, 2024)"
+ },
+ {
+  "id": "hawassa-child-protection-center",
+  "name": "Hawassa University Hospital One-Stop Child Protection Centre",
+  "base": "menelik-ii",
+  "categories": [
+   "healthcare",
+   "psychosocial"
+  ],
+  "summary": "Hospital-based one-stop child protection centre providing support to children affected by abuse, including sexual abuse.",
+  "description": "Hospital-based one-stop child protection centre providing support to children affected by abuse, including sexual abuse.",
+  "services": [
+   "Medical care for abused children",
+   "Psychosocial support",
+   "Legal support and protection planning"
+  ],
+  "coverage": "Hawassa, Sidama",
+  "regions": [
+   "Sidama"
+  ],
+  "cities": [
+   "Hawassa"
+  ],
+  "languages": null,
+  "remote": false,
+  "source": "Hawassa University Hospital child protection centre (2025 study)"
+ },
+ {
+  "id": "wat-axum-shelter",
+  "name": "Women’s Association of Tigray (WAT) Shelter — Axum",
+  "base": "enws",
+  "categories": [
+   "shelter",
+   "protection"
+  ],
+  "summary": "Confidential shelter services for survivors of violence against women and girls, established by WAT with UN Women support.",
+  "description": "Confidential shelter services for survivors of violence against women and girls, established by WAT with UN Women support.",
+  "services": [
+   "Shelter for survivors of violence against women and girls",
+   "Comprehensive survivor support through referral partners"
+  ],
+  "coverage": "Axum, Tigray • Shelter location confidential",
+  "regions": [
+   "Tigray"
+  ],
+  "cities": [
+   "Axum"
+  ],
+  "languages": null,
+  "remote": false,
+  "source": "WAT shelter in Axum (United Nations Ethiopia, 2024)"
+ },
+ {
+  "id": "fgae-adama",
+  "name": "Family Guidance Association of Ethiopia (FGAE) — Adama Clinic",
+  "base": "menelik-ii",
+  "categories": [
+   "healthcare",
+   "psychosocial"
+  ],
+  "summary": "FGAE clinic listed in its public clinic directory. The association lists sexual and reproductive health and GBV support among its services; confirm local availability before visiting.",
+  "description": "FGAE clinic listed in its public clinic directory. The association lists sexual and reproductive health and GBV support among its services; confirm local availability before visiting.",
+  "services": [
+   "Sexual and reproductive health services",
+   "Gender-based violence support and referral",
+   "Clinic-specific services and hours to be confirmed"
+  ],
+  "coverage": "Adama, Oromia",
+  "regions": [
+   "Oromia"
+  ],
+  "cities": [
+   "Adama"
+  ],
+  "languages": null,
+  "remote": false,
+  "source": "FGAE clinic directory and services"
+ },
+ {
+  "id": "fgae-harar",
+  "name": "Family Guidance Association of Ethiopia (FGAE) — Harar Clinic",
+  "base": "menelik-ii",
+  "categories": [
+   "healthcare",
+   "psychosocial"
+  ],
+  "summary": "FGAE clinic listed in its public clinic directory. The association lists sexual and reproductive health and GBV support among its services; confirm local availability before visiting.",
+  "description": "FGAE clinic listed in its public clinic directory. The association lists sexual and reproductive health and GBV support among its services; confirm local availability before visiting.",
+  "services": [
+   "Sexual and reproductive health services",
+   "Gender-based violence support and referral",
+   "Clinic-specific services and hours to be confirmed"
+  ],
+  "coverage": "Harar, Harari",
+  "regions": [
+   "Harari"
+  ],
+  "cities": [
+   "Harar"
+  ],
+  "languages": null,
+  "remote": false,
+  "source": "FGAE clinic directory and services"
+ },
+ {
+  "id": "fgae-mekelle",
+  "name": "Family Guidance Association of Ethiopia (FGAE) — Mekelle Clinic",
+  "base": "menelik-ii",
+  "categories": [
+   "healthcare",
+   "psychosocial"
+  ],
+  "summary": "FGAE clinic listed in its public clinic directory. The association lists sexual and reproductive health and GBV support among its services; confirm local availability before visiting.",
+  "description": "FGAE clinic listed in its public clinic directory. The association lists sexual and reproductive health and GBV support among its services; confirm local availability before visiting.",
+  "services": [
+   "Sexual and reproductive health services",
+   "Gender-based violence support and referral",
+   "Clinic-specific services and hours to be confirmed"
+  ],
+  "coverage": "Mekelle, Tigray",
+  "regions": [
+   "Tigray"
+  ],
+  "cities": [
+   "Mekelle"
+  ],
+  "languages": null,
+  "remote": false,
+  "source": "FGAE clinic directory and services"
+ },
+ {
+  "id": "fgae-dessie",
+  "name": "Family Guidance Association of Ethiopia (FGAE) — Dessie Clinic",
+  "base": "menelik-ii",
+  "categories": [
+   "healthcare",
+   "psychosocial"
+  ],
+  "summary": "FGAE clinic listed in its public clinic directory. The association lists sexual and reproductive health and GBV support among its services; confirm local availability before visiting.",
+  "description": "FGAE clinic listed in its public clinic directory. The association lists sexual and reproductive health and GBV support among its services; confirm local availability before visiting.",
+  "services": [
+   "Sexual and reproductive health services",
+   "Gender-based violence support and referral",
+   "Clinic-specific services and hours to be confirmed"
+  ],
+  "coverage": "Dessie, Amhara",
+  "regions": [
+   "Amhara"
+  ],
+  "cities": [
+   "Dessie"
+  ],
+  "languages": null,
+  "remote": false,
+  "source": "FGAE clinic directory and services"
+ },
+ {
+  "id": "fgae-bahir-dar",
+  "name": "Family Guidance Association of Ethiopia (FGAE) — Bahir Dar Clinic",
+  "base": "menelik-ii",
+  "categories": [
+   "healthcare",
+   "psychosocial"
+  ],
+  "summary": "FGAE clinic listed in its public clinic directory. The association lists sexual and reproductive health and GBV support among its services; confirm local availability before visiting.",
+  "description": "FGAE clinic listed in its public clinic directory. The association lists sexual and reproductive health and GBV support among its services; confirm local availability before visiting.",
+  "services": [
+   "Sexual and reproductive health services",
+   "Gender-based violence support and referral",
+   "Clinic-specific services and hours to be confirmed"
+  ],
+  "coverage": "Bahir Dar, Amhara",
+  "regions": [
+   "Amhara"
+  ],
+  "cities": [
+   "Bahir Dar"
+  ],
+  "languages": null,
+  "remote": false,
+  "source": "FGAE clinic directory and services"
+ },
+ {
+  "id": "fgae-hawassa",
+  "name": "Family Guidance Association of Ethiopia (FGAE) — Hawassa Clinic",
+  "base": "menelik-ii",
+  "categories": [
+   "healthcare",
+   "psychosocial"
+  ],
+  "summary": "FGAE clinic listed in its public clinic directory. The association lists sexual and reproductive health and GBV support among its services; confirm local availability before visiting.",
+  "description": "FGAE clinic listed in its public clinic directory. The association lists sexual and reproductive health and GBV support among its services; confirm local availability before visiting.",
+  "services": [
+   "Sexual and reproductive health services",
+   "Gender-based violence support and referral",
+   "Clinic-specific services and hours to be confirmed"
+  ],
+  "coverage": "Hawassa, Sidama",
+  "regions": [
+   "Sidama"
+  ],
+  "cities": [
+   "Hawassa"
+  ],
+  "languages": null,
+  "remote": false,
+  "source": "FGAE clinic directory and services"
+ },
+ {
+  "id": "fgae-jimma",
+  "name": "Family Guidance Association of Ethiopia (FGAE) — Jimma Clinic",
+  "base": "menelik-ii",
+  "categories": [
+   "healthcare",
+   "psychosocial"
+  ],
+  "summary": "FGAE clinic listed in its public clinic directory. The association lists sexual and reproductive health and GBV support among its services; confirm local availability before visiting.",
+  "description": "FGAE clinic listed in its public clinic directory. The association lists sexual and reproductive health and GBV support among its services; confirm local availability before visiting.",
+  "services": [
+   "Sexual and reproductive health services",
+   "Gender-based violence support and referral",
+   "Clinic-specific services and hours to be confirmed"
+  ],
+  "coverage": "Jimma, Oromia",
+  "regions": [
+   "Oromia"
+  ],
+  "cities": [
+   "Jimma"
+  ],
+  "languages": null,
+  "remote": false,
+  "source": "FGAE clinic directory and services"
+ },
+ {
+  "id": "bahir-dar-university-legal-aid",
+  "name": "Bahir Dar University Free Legal Aid Center",
+  "base": "ewla",
+  "categories": [
+   "legal"
+  ],
+  "summary": "University legal aid center offering free legal support to people who cannot afford it, with women among the groups it serves.",
+  "description": "University legal aid center offering free legal support to people who cannot afford it, with women among the groups it serves.",
+  "services": [
+   "Free legal aid for vulnerable groups",
+   "Legal counselling and assistance",
+   "Court-related legal support"
+  ],
+  "coverage": "Bahir Dar, Amhara",
+  "regions": [
+   "Amhara"
+  ],
+  "cities": [
+   "Bahir Dar"
+  ],
+  "languages": null,
+  "remote": false,
+  "source": "Bahir Dar University Free Legal Aid Center; Center information and location"
+ },
+ {
+  "id": "agar-bahir-dar-rehabilitation",
+  "name": "Agar Ethiopia Rehabilitation Centers — Bahir Dar",
+  "base": "awsad",
+  "categories": [
+   "psychosocial",
+   "rehabilitation",
+   "shelter"
+  ],
+  "summary": "Agar Ethiopia operates rehabilitation centers in Bahir Dar and reports providing psychosocial services to survivors of violence.",
+  "description": "Agar Ethiopia operates rehabilitation centers in Bahir Dar and reports providing psychosocial services to survivors of violence.",
+  "services": [
+   "Residential rehabilitation",
+   "Psychosocial services for survivors of violence",
+   "Reintegration support"
+  ],
+  "coverage": "Bahir Dar, Amhara",
+  "regions": [
+   "Amhara"
+  ],
+  "cities": [
+   "Bahir Dar"
+  ],
+  "languages": null,
+  "remote": false,
+  "source": "Agar Ethiopia achievements; Agar Ethiopia organization profile"
+ }
+]
