@@ -205,9 +205,21 @@ def tx():
         conn.close()
 
 
+# Columns added after the first release; ALTER is skipped where they already exist.
+MIGRATIONS = [
+    "ALTER TABLE referrals ADD COLUMN masked_withdrawn_at TEXT",  # danger word used: she sees 'withdrawn', help continues
+    "ALTER TABLE referrals ADD COLUMN safety_alert INTEGER NOT NULL DEFAULT 0",
+    "ALTER TABLE referrals ADD COLUMN outcome TEXT",  # her answer to 'Did you get the help you needed?'
+]
+
+
 def init_db() -> None:
     with tx() as conn:
         conn.executescript(SCHEMA)
+        cols = {r["name"] for r in conn.execute("PRAGMA table_info(referrals)")}
+        for stmt in MIGRATIONS:
+            if stmt.split("ADD COLUMN ")[1].split()[0] not in cols:
+                conn.execute(stmt)
 
 
 def now() -> datetime:

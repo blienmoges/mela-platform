@@ -41,6 +41,8 @@ export type Referral = {
   stageAt: number[];
   withdrawnAt?: number;
   withdrawReason?: string;
+  /** Her answer to "Did you get the help you needed?" */
+  outcome?: "yes" | "partly" | "no";
   scope: { incident: string[]; context: string; story: string; files: SharedFile[]; excluded: number; purpose: string };
   contact: Contact;
   messages: Message[];
@@ -113,6 +115,7 @@ type ApiView = {
   info_requests: { id: number; information_requested: string; purpose: string; state: string; at: string }[];
   appointment: { appointment_type: string; proposed_datetime: string; location_arrival: string; confirmed: boolean } | null;
   withdraw_reason: string | null;
+  outcome?: "yes" | "partly" | "no" | null;
   created_at: string;
   timeline: { event: string; at: string }[];
 };
@@ -148,6 +151,7 @@ function toReferral(me: ApiMe, v: ApiView, token: string): Referral {
     stageAt: v.progress.map((p) => ms(p.at)).filter(Boolean),
     withdrawnAt: withdrawn ? ms(withdrawn.at) : undefined,
     withdrawReason: v.withdraw_reason ?? undefined,
+    outcome: v.outcome ?? undefined,
     scope: {
       incident: fields.has("incident_types") ? incidentLabelsFromApi(c.incident_types) : [],
       context: ctx || (me.kind === "assistance" ? `${c.region ?? ""}` : ""),

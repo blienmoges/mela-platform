@@ -84,3 +84,33 @@ export function makeToken() {
 
 export const formatSize = (b: number) => (b >= 1e6 ? `${(b / 1e6).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1e3))} KB`);
 export const formatDuration = (sec: number) => `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
+
+/* ---------------- Who hurt her: never route a report to the abuser's own institution ---------------- */
+
+/** Same ids as the backend (GET /api/v1/reports/relationships). */
+export const perpetratorRelationships = [
+  { id: "partner", title: "Husband, partner or ex-partner" },
+  { id: "family", title: "Family member" },
+  { id: "workplace", title: "Someone at work (boss or co-worker)" },
+  { id: "school", title: "Someone at school (teacher or student)" },
+  { id: "police_official", title: "Police officer, soldier or government official" },
+  { id: "online", title: "Someone online" },
+  { id: "stranger", title: "A stranger" },
+  { id: "prefer_not_to_say", title: "Prefer not to say" },
+] as const;
+
+/** Relationships where the person may work at, or have influence over, an institution in the directory. */
+export const institutionalRelationships = new Set(["workplace", "school", "police_official", "family", "partner"]);
+
+/**
+ * Institutions her report must never go to, with the reason shown to her.
+ * The backend enforces the same rule, so it holds even if this screen is bypassed.
+ */
+export function blockedInstitutions(relationship: string, avoid: string[]): Map<string, string> {
+  const blocked = new Map<string, string>();
+  for (const slug of avoid) blocked.set(slug, "You said the person who hurt you is connected to this place.");
+  if (relationship === "police_official") {
+    for (const i of institutions) if (i.listing === "Optional Contact" && !blocked.has(i.slug)) blocked.set(i.slug, "You said the person who hurt you is police or an official.");
+  }
+  return blocked;
+}

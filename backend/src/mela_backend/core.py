@@ -197,11 +197,41 @@ def new_reference(conn, kind: str) -> str:
     return f"{prefix}-{year}-{crypto.new_short_code()}"
 
 
+# ---------------------------------------------------------------- never route to the abuser's own institution
+
+# Who hurt her -> institutions that must never receive her referral, whatever she later clicks.
+PERPETRATOR_RELATIONSHIPS = [
+    {"id": "partner", "label": "Husband, partner or ex-partner"},
+    {"id": "family", "label": "Family member"},
+    {"id": "workplace", "label": "Someone at work (boss or co-worker)"},
+    {"id": "school", "label": "Someone at school (teacher or student)"},
+    {"id": "police_official", "label": "Police officer, soldier or government official"},
+    {"id": "online", "label": "Someone online"},
+    {"id": "stranger", "label": "A stranger"},
+    {"id": "prefer_not_to_say", "label": "Prefer not to say"},
+]
+
+
+def blocked_institutions(conn, content: dict) -> dict[str, str]:
+    """Institutions this survivor's referral may never go to, with the reason she will be shown."""
+    blocked = {i: "you told Mela the person who hurt you is connected to this institution"
+               for i in content.get("avoid_institutions") or []}
+    if content.get("perpetrator_relationship") == "police_official":
+        for r in conn.execute("SELECT id, data FROM institutions").fetchall():
+            if json.loads(r["data"]).get("listing") == "optional_contact":  # police units
+                blocked.setdefault(r["id"], "you told Mela the person who hurt you is police or an official")
+    return blocked
+
+
 def create_referral(conn, case: CaseSession, institution_id: str, fields: list[str], *,
                     expires_in_days: int = 30, payload: dict | None = None, actor: str = "survivor",
                     evidence_ids: list[str] | None = None) -> dict:
     inst = get_institution_row(conn, institution_id)
     inst_data = json.loads(inst["data"])
+    reason = blocked_institutions(conn, case.content).get(institution_id)
+    if reason:
+        raise HTTPException(422, f"For your safety, Mela will not send this to {inst_data['name']}: {reason}. "
+                                 "Please choose another institution.")
     content = case.content
     if payload is None:
         payload = build_shared_view(content, case.row, fields, evidence_certificates(conn, case.id))
@@ -273,6 +303,12 @@ def referral_status_view(conn, ref, case_key: bytes | None = None) -> dict:
                           (ref["id"],)).fetchall()
     inst = json.loads(get_institution_row(conn, ref["institution_id"])["data"])
     status = effective_status(ref)
+    # Danger word used to "withdraw": she (and anyone watching) sees a withdrawn request; the centre keeps helping.
+    masked = bool(case_key) and bool(ref["masked_withdrawn_at"])
+    if masked:
+        status = "withdrawn"
+        events = [e for e in events if e["at"] <= ref["masked_withdrawn_at"] and e["event"] != "safety_alert"]
+        events.append({"event": "withdrawn", "actor": "survivor", "at": ref["masked_withdrawn_at"]})
     at_by_event: dict[str, str] = {}
     for e in events:
         at_by_event.setdefault(e["event"], e["at"])
@@ -281,7 +317,7 @@ def referral_status_view(conn, ref, case_key: bytes | None = None) -> dict:
     for i, (key, title, desc) in enumerate(PROGRESS_STEPS):
         state = "done" if i < current or (i == current and ref["status"] == "closed") else ("current" if i == current else "upcoming")
         progress.append({"step": key, "title": title, "description": desc, "state": state, "at": at_by_event.get(key)})
-    msgs = conn.execute("SELECT * FROM referral_messages WHERE referral_id=? ORDER BY id DESC", (ref["id"],)).fetchall()
+    msgs = [] if masked else conn.execute("SELECT * FROM referral_messages WHERE referral_id=? ORDER BY id DESC", (ref["id"],)).fetchall()
     messages, info_requests, appointment = [], [], None
     for m in msgs:
         data = json.loads(m["data"]) if m["data"] else {}
@@ -323,6 +359,7 @@ def referral_status_view(conn, ref, case_key: bytes | None = None) -> dict:
         "info_requests": info_requests,
         "appointment": appointment,
         "withdraw_reason": ref["withdraw_reason"],
+        "outcome": ref["outcome"],
         "created_at": ref["created_at"],
         "updated_at": ref["updated_at"],
         "expires_at": ref["expires_at"],
@@ -332,18 +369,21 @@ def referral_status_view(conn, ref, case_key: bytes | None = None) -> dict:
     if ref["overdue"] and status == "sent":
         view["next_step"] = "This centre has not responded in time. You can send the same request to another one without retelling your story."
         view["alternatives"] = alternatives_for(conn, (ref["category"] or "").split(",")[0], ref["region"], exclude=ref["institution_id"])
+    if masked:
+        view.pop("alternatives", None)
+        view.pop("next_step", None)
     return view
 
 
 def alternatives_for(conn, category: str | None, region: str | None, exclude: str | None = None, limit: int = 3,
-                     include_optional_contacts: bool = False) -> list[dict]:
+                     include_optional_contacts: bool = False, avoid: set[str] | None = None) -> list[dict]:
     """Suggest institutions. Police units ('optional_contact') are never suggested unless she asks:
     Mela never steers a survivor toward law enforcement."""
     rows = conn.execute("SELECT * FROM institutions").fetchall()
     scored = []
     for r in rows:
         d = institution_public(r)
-        if d["id"] == exclude:
+        if d["id"] == exclude or d["id"] in (avoid or ()):
             continue
         if d["listing"] == "optional_contact" and not include_optional_contacts:
             continue

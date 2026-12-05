@@ -35,7 +35,7 @@ def _suppress(counter: Counter) -> dict:
 def summary():
     with db.tx() as conn:
         cases = conn.execute("SELECT kind, category, region, language, risk_level, channel, created_day FROM cases").fetchall()
-        refs = conn.execute("SELECT status, category, region, created_at, acknowledged_at, overdue, revoked_at FROM referrals").fetchall()
+        refs = conn.execute("SELECT status, category, region, created_at, acknowledged_at, overdue, revoked_at, outcome FROM referrals").fetchall()
         full = conn.execute("SELECT COUNT(*) FROM institutions WHERE capacity_status='full'").fetchone()[0]
 
     ack_hours = [
@@ -61,6 +61,10 @@ def summary():
             "consent_withdrawn": sum(1 for r in refs if r["revoked_at"]),
             "institutions_reporting_full": full,
         },
+        # Her own answer to "Did you get the help you needed?": shows where referrals do not turn into real help.
+        "help_received": _suppress(Counter(r["outcome"] for r in refs if r["outcome"])),
+        "help_not_received_by_need": _suppress(Counter((r["category"] or "not given").split(",")[0]
+                                                      for r in refs if r["outcome"] in ("no", "partly"))),
         "privacy": "No names, contacts, narratives or exact dates are used. Groups smaller than k are suppressed.",
     }
 

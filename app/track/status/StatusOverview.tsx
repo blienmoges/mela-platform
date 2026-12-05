@@ -6,6 +6,7 @@ import { Calendar, CheckCircle, Lock, Pencil, Route, Sparkle, XCircle } from "@/
 import { btn, card } from "@/components/ui";
 import { fmtDateTime, stageLabels, useReferrals, type Referral } from "@/lib/referrals";
 import { ContactEditor } from "../ContactEditor";
+import { DangerWord, DidYouGetHelp } from "../SafetyTools";
 import { instName, PreviewBanner, RequireReferral, statusLabel, supportsText } from "../shared";
 
 const stageText = (r: Referral) => [
@@ -101,6 +102,7 @@ function Overview({ r }: { r: Referral }) {
         </div>
 
         <aside className="space-y-4">
+          {r.stage === 3 && <DidYouGetHelp r={r} />}
           <section className={card}>
             <h2 className="font-semibold">Manage Your Request</h2>
             <p className="mt-2 text-[12px] text-muted">You are in control. Update how the centre reaches you, or withdraw your request at any time.</p>
@@ -116,6 +118,7 @@ function Overview({ r }: { r: Referral }) {
               <li><Link href="/track/requests" className="hover:underline">All requests from this session →</Link></li>
             </ul>
           </section>
+          <DangerWord r={r} />
           <section className={card}>
             <h2 className="font-semibold">Centre Details</h2>
             <p className="mt-2 text-[12px] text-muted">{instName(r)}</p>

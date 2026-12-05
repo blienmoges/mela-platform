@@ -5,6 +5,9 @@ import { ReferralProvider } from "@/lib/referrals";
 import { ReportProvider } from "./report/ReportContext";
 import { AdminProvider } from "@/lib/admin";
 import { LANG_BOOT_SCRIPT, LanguageProvider } from "@/lib/i18n";
+import { DISGUISE_BOOT_SCRIPT, DisguiseProvider } from "@/lib/disguise";
+import { DisguiseGate } from "@/components/DisguiseGate";
+import { QuickExit } from "@/components/QuickExit";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,16 +30,23 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" suppressHydrationWarning className={`${geistSans.variable} ${ethiopic.variable} h-full antialiased`}>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: LANG_BOOT_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: DISGUISE_BOOT_SCRIPT + LANG_BOOT_SCRIPT }} />
       </head>
       <body className="min-h-full flex flex-col bg-white text-ink">
-        <LanguageProvider>
-        <ReferralProvider>
-          <ReportProvider>
-            <AdminProvider>{children}</AdminProvider>
-          </ReportProvider>
-        </ReferralProvider>
-        </LanguageProvider>
+        <DisguiseProvider>
+          <LanguageProvider>
+            <ReferralProvider>
+              <ReportProvider>
+                <AdminProvider>
+                  <DisguiseGate>
+                    {children}
+                    <QuickExit />
+                  </DisguiseGate>
+                </AdminProvider>
+              </ReportProvider>
+            </ReferralProvider>
+          </LanguageProvider>
+        </DisguiseProvider>
       </body>
     </html>
   );

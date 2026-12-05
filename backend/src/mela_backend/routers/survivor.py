@@ -30,7 +30,10 @@ from ..content import (
     WITHDRAW_REASONS,
 )
 from ..core import (
+    PERPETRATOR_RELATIONSHIPS,
     CaseSession,
+    alternatives_for,
+    blocked_institutions,
     add_event,
     add_message,
     build_shared_view,
@@ -141,8 +144,10 @@ class IncidentReport(BaseModel):
     needs: list[str] = []
     preferred_language: str = "am"
     preferences: str | None = Field(None, max_length=1000)
-    perpetrator_relationship: str | None = None
+    perpetrator_relationship: str | None = Field(None, description="Who hurt her: see GET /reports/relationships")
     perpetrator_has_access: bool | None = None
+    avoid_institutions: list[str] = Field(default_factory=list, max_length=20,
+                                          description="Institutions the person who hurt her works at or controls: never sent there")
 
 
 class AttachmentRef(BaseModel):
@@ -179,6 +184,13 @@ def _validate_report(rep: IncidentReport) -> None:
         raise HTTPException(422, "Unknown region")
     if rep.contact_method and rep.contact_method not in {c["id"] for c in CONTACT_METHODS}:
         raise HTTPException(422, "Unknown contact method")
+    if rep.perpetrator_relationship and rep.perpetrator_relationship not in {r["id"] for r in PERPETRATOR_RELATIONSHIPS}:
+        raise HTTPException(422, "Unknown relationship")
+
+
+@router.get("/reports/relationships", summary="'Who hurt you?' options; police/official and named institutions are never sent her report")
+def relationships():
+    return PERPETRATOR_RELATIONSHIPS
 
 
 @router.get("/reports/schema", summary="8-step guided report: steps, options, labels (all optional)")
@@ -456,6 +468,15 @@ def withdraw_reasons():
 
 class Withdraw(BaseModel):
     reason: str = "prefer_not_to_specify"
+    confirmation: str | None = Field(None, max_length=100, description="Optional: her danger word here (or as the reason) "
+                                     "shows a normal withdrawal while the centre quietly keeps helping")
+
+
+def _is_danger_word(conn, case: CaseSession, *candidates: str | None) -> bool:
+    row = conn.execute("SELECT duress_hash FROM safety WHERE case_id=?", (case.id,)).fetchone()
+    if not row or not row["duress_hash"]:
+        return False
+    return any(c and crypto.phrase_hash(c.strip()) == row["duress_hash"] for c in candidates)
 
 
 @router.post("/me/referrals/{referral_id}/withdraw", summary="M25/M26: withdraw; the sealed copy and attachments are destroyed")
@@ -464,8 +485,18 @@ def withdraw(referral_id: str, body: Withdraw | None = None, x_mela_token: str =
     reason = (body or Withdraw()).reason.strip()[:120] or "prefer_not_to_specify"
     with db.tx() as conn:
         ref = _my_ref(conn, case, referral_id)
-        if ref["revoked_at"]:
+        if ref["revoked_at"] or ref["masked_withdrawn_at"]:
             raise HTTPException(409, "Already withdrawn")
+        if _is_danger_word(conn, case, body.reason if body else None, body.confirmation if body else None):
+            # Forced to cancel: everything she sees says "withdrawn"; the centre is told to keep helping, safely.
+            conn.execute("UPDATE referrals SET masked_withdrawn_at=?, safety_alert=1, updated_at=? WHERE id=?",
+                         (db.iso(), db.iso(), referral_id))
+            add_event(conn, referral_id, "safety_alert", "system")
+            trigger_duress(conn, case.id)
+            view = referral_status_view(conn, conn.execute("SELECT * FROM referrals WHERE id=?", (referral_id,)).fetchone(), case.key)
+            view["what_happens_next"] = ("Your request has been withdrawn and the centre will not schedule an appointment or contact you "
+                                         "about it. You are welcome to start a new request anytime.")
+            return view
         conn.execute("UPDATE referrals SET sealed_payload=NULL, revoked_at=?, updated_at=?, withdraw_reason=? WHERE id=?",
                      (db.iso(), db.iso(), reason, referral_id))
         conn.execute("DELETE FROM referral_attachments WHERE referral_id=?", (referral_id,))
@@ -475,6 +506,39 @@ def withdraw(referral_id: str, body: Withdraw | None = None, x_mela_token: str =
     view["what_happens_next"] = ("Your request has been withdrawn and the centre will not schedule an appointment or contact you "
                                  "about it. You are welcome to start a new request anytime.")
     return view
+
+
+class DangerWord(BaseModel):
+    danger_word: str = Field(..., min_length=3, max_length=100)
+
+
+@router.put("/me/safety/danger-word", summary="Set the danger word: typed when forced to withdraw, help quietly continues")
+def set_danger_word(body: DangerWord, x_mela_token: str = Header(...)):
+    case = open_case(x_mela_token)
+    h = crypto.phrase_hash(body.danger_word.strip())
+    with db.tx() as conn:
+        if conn.execute("SELECT 1 FROM safety WHERE duress_hash=? AND case_id<>?", (h, case.id)).fetchone():
+            raise HTTPException(422, "Choose a more unusual word")
+        conn.execute("INSERT INTO safety (case_id, duress_hash) VALUES (?,?) "
+                     "ON CONFLICT(case_id) DO UPDATE SET duress_hash=excluded.duress_hash", (case.id, h))
+    return {"danger_word_set": True}
+
+
+class Outcome(BaseModel):
+    outcome: Literal["yes", "partly", "no"]
+
+
+@router.post("/me/referrals/{referral_id}/outcome", summary="'Did you get the help you needed?' (feeds anonymous gap statistics)")
+def set_outcome(referral_id: str, body: Outcome, x_mela_token: str = Header(...)):
+    case = open_case(x_mela_token)
+    with db.tx() as conn:
+        ref = _my_ref(conn, case, referral_id)
+        conn.execute("UPDATE referrals SET outcome=?, updated_at=? WHERE id=?", (body.outcome, db.iso(), referral_id))
+        add_event(conn, referral_id, f"outcome_{body.outcome}", "survivor")
+        alternatives = [] if body.outcome == "yes" else alternatives_for(
+            conn, (ref["category"] or "").split(",")[0], ref["region"], exclude=ref["institution_id"],
+            avoid=set(blocked_institutions(conn, case.content)))
+    return {"outcome": body.outcome, "alternatives": alternatives}
 
 
 # Backwards-compatible alias

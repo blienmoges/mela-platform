@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SimpleFooter } from "@/components/SiteFooter";
 import { Alert, Heart, Home, Users } from "@/components/icons";
+import { DisguiseSettings } from "./DisguiseSettings";
 
 export const metadata: Metadata = { title: "Urgent Safety Information — Mela" };
 
@@ -54,17 +55,19 @@ export default function SafetyPage() {
               </div>
             </section>
 
-            <section className="rounded-2xl border border-lilac-200 bg-white p-7">
-              <h2 className="text-lg font-semibold">Shared Device &amp; Quick Exit</h2>
-              <p className="mt-3 text-[13px] leading-relaxed text-muted">
-                Using <strong className="text-ink">Quick Exit</strong> clears temporary prototype state and
-                navigates to a neutral page.
-              </p>
-              <p className="mt-3 text-[13px] leading-relaxed text-muted">
-                It <strong className="text-ink">cannot</strong> erase your browser history or protect against
-                spyware or device monitoring. Consider using private browsing mode when safe.
-              </p>
-            </section>
+            <div className="space-y-6">
+              <section className="rounded-2xl border border-lilac-200 bg-white p-7">
+                <h2 className="text-lg font-semibold">Shared Device &amp; Quick Exit</h2>
+                <p className="mt-3 text-[13px] leading-relaxed text-muted">
+                  The red <strong className="text-ink">Quick Exit</strong> button, or pressing Esc three times, opens a news site in place of Mela, so the Back button does not return here.
+                </p>
+                <p className="mt-3 text-[13px] leading-relaxed text-muted">
+                  It <strong className="text-ink">cannot</strong> erase your browser history or protect against
+                  spyware or device monitoring. Consider using private browsing mode when safe.
+                </p>
+              </section>
+              <DisguiseSettings />
+            </div>
           </div>
         </div>
       </main>

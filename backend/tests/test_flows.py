@@ -236,3 +236,47 @@ def test_admin_partner_approval_publishes_to_directory(client):
 def test_navigator_topics(client):
     t = client.get(f"{API}/navigator/topics").json()
     assert len(t["suggested_questions"]) == 4
+
+
+def test_never_routes_to_the_abusers_institution(client):
+    # Police officer: police units are blocked even if she picks one.
+    rep = {"incident_types": ["physical"], "region": "Addis Ababa", "needs": ["protection"], "perpetrator_relationship": "police_official"}
+    r = report(client, rep, {"institution_id": "police-wcpu"}, consent=True)
+    assert r.status_code == 422 and "will not send" in r.json()["detail"]
+    # Her boss works at an institution she names: that institution can never receive it; others still can.
+    rep = {"incident_types": ["physical"], "region": "Addis Ababa", "needs": ["protection"], "perpetrator_relationship": "workplace",
+           "avoid_institutions": ["women-social-affairs"]}
+    assert report(client, rep, {"institution_id": "women-social-affairs"}, consent=True).status_code == 422
+    ok = report(client, rep, {"institution_id": "ewla"}, consent=True)
+    assert ok.status_code == 201
+    assert client.post(f"{API}/reports", data={"report": '{"perpetrator_relationship": "nonsense"}'}).status_code == 422
+
+
+def test_danger_word_withdrawal_looks_real_but_help_continues(client):
+    rep = {"incident_types": ["physical"], "region": "Addis Ababa", "needs": ["healthcare"]}
+    res = report(client, rep, {"institution_id": "menelik-ii"}, consent=True).json()
+    token, ref_id = res["access_token"], res["referral"]["referral_id"]
+    h = {"X-Mela-Token": token}
+    assert client.put(f"{API}/me/safety/danger-word", json={"danger_word": "mango"}, headers=h).status_code == 200
+    w = client.post(f"{API}/me/referrals/{ref_id}/withdraw", json={"reason": "mango"}, headers=h).json()
+    assert w["status"] == "withdrawn"
+    # Anyone checking her phone sees a withdrawn request with no messages.
+    me = client.get(f"{API}/me", headers=h).json()["referrals"][0]
+    assert me["status"] == "withdrawn" and me["messages"] == [] and me["withdraw_reason"] != "mango"
+    # The centre still has it, flagged so they keep helping safely.
+    hdr, key = creds(client, "menelik-ii")
+    inbox = client.get(f"{API}/provider/referrals", headers=hdr).json()
+    item = next(i for i in inbox if i["referral_id"] == ref_id)
+    assert item["safety_alert"] is True
+    opened = client.get(f"{API}/provider/referrals/{ref_id}", headers={**hdr, "X-Institution-Private-Key": key}).json()
+    assert opened["safety_alert"].startswith("SAFETY ALERT")
+
+
+def test_did_you_get_help_outcome(client):
+    res = report(client, {"incident_types": ["physical"], "region": "Addis Ababa", "needs": ["legal"]},
+                 {"institution_id": "ewla"}, consent=True).json()
+    h = {"X-Mela-Token": res["access_token"]}
+    out = client.post(f"{API}/me/referrals/{res['referral']['referral_id']}/outcome", json={"outcome": "no"}, headers=h).json()
+    assert out["outcome"] == "no" and all(a["id"] != "ewla" for a in out["alternatives"])
+    assert client.get(f"{API}/me", headers=h).json()["referrals"][0]["outcome"] == "no"
+    assert "help_received" in client.get(f"{API}/insights/summary").json()

@@ -39,6 +39,7 @@ def inbox(inst_id: str = Depends(institution_auth), status: str | None = None):
         rows = conn.execute(q + " ORDER BY created_at DESC", args).fetchall()
         return [{"referral_id": r["id"], "reference": r["reference"], "status": r["status"], "category": r["category"], "region": r["region"],
                  "created_at": r["created_at"], "expires_at": r["expires_at"], "overdue": bool(r["overdue"]),
+                 "safety_alert": bool(r["safety_alert"]),
                  "shared_fields": json.loads(r["shared_fields"])} for r in rows]
 
 
@@ -58,7 +59,10 @@ def open_referral(referral_id: str, inst_id: str = Depends(institution_auth),
         if r["status"] == "sent":
             conn.execute("UPDATE referrals SET acknowledged_at=COALESCE(acknowledged_at, ?), updated_at=?, overdue=0 WHERE id=?",
                          (db.iso(), db.iso(), referral_id))
-    return {"referral_id": referral_id, "shared_by_survivor": payload,
+    safety = ("SAFETY ALERT: she may be under pressure. Someone may have forced her to withdraw this request. "
+              "Keep helping, contact her only through her safe channel and safe times, and never mention Mela "
+              "or this referral in front of others.") if r["safety_alert"] else None
+    return {"referral_id": referral_id, "safety_alert": safety, "shared_by_survivor": payload,
             "handling_rules": ["Use only for the support she requested", "Do not contact police unless she asks",
                                "Contact her only through the safe contact and safe times she gave"]}
 

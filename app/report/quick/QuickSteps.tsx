@@ -7,6 +7,7 @@ import { Alert, ArrowLeft, ArrowRight, Info, Plus, Send, Shield } from "@/compon
 import { getInstitution } from "@/lib/institutions";
 import { shortSupport, uncoveredNeeds } from "@/lib/report";
 import { InstitutionPicker } from "../InstitutionPicker";
+import { WhoHurtYou } from "../WhoHurtYou";
 import { useReport, type AttachmentKind } from "../ReportContext";
 import { AttachmentRow, btn, card, Notice, PageTitle } from "../ui";
 
@@ -18,6 +19,7 @@ export function QuickInstitution() {
   return (
     <div className="mx-auto max-w-4xl px-6 py-10">
       <PageTitle title="Choose receiving institution" text="Mela never assigns an institution automatically. Select one receiving institution below — each additional institution requires separate Informed Consent." />
+      <div className="mt-6"><WhoHurtYou /></div>
       <div className="mt-6"><InstitutionPicker /></div>
       <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-lilac-200 pt-6">
         <Link href="/report/quick" className={btn.secondary}><ArrowLeft width={14} height={14} /> Back to Quick Report</Link>

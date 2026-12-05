@@ -8,10 +8,12 @@ import { SimpleFooter } from "@/components/SiteFooter";
 import { getInstitution } from "@/lib/institutions";
 import { reportFooterLinks } from "@/lib/footers";
 import {
+  blockedInstitutions,
   contactMethods, contactTimes, incidentTypes, regions, situations, supportOptions, timeframes,
 } from "@/lib/report";
 import { AttachButtons } from "./AttachButtons";
 import { InstitutionPicker } from "./InstitutionPicker";
+import { WhoHurtYou } from "./WhoHurtYou";
 import { useReport } from "./ReportContext";
 import { contextLabel, incidentLabels, scopeSentence, sharingSummary, supportsLabel } from "./summary";
 import { AttachmentRow, btn, card, Notice, PageTitle, Select, Stepper } from "./ui";
@@ -43,6 +45,7 @@ function ReviewSection({ title, children, onEdit }: { title: string; children: R
 export function GuidedReport() {
   const router = useRouter();
   const { draft, update, attachments, removeAttachment, setInclude, guidedStep: step, setGuidedStep, submit, reset } = useReport();
+  const blocked = blockedInstitutions(draft.relationship, draft.avoid);
   const [consent, setConsent] = useState(false);
   const topRef = useRef<HTMLDivElement>(null);
   const inst = draft.institution ? getInstitution(draft.institution) : undefined;
@@ -100,7 +103,11 @@ export function GuidedReport() {
 
           {step === 0 && (
             <div className="mt-5">
-              <Notice>Pilot: your report is encrypted on submission and only the institution you choose can open it. Partner institutions are being onboarded.</Notice>
+              <div className="rounded-2xl border border-lilac-300 bg-lilac-100 px-5 py-4">
+                <p className="text-[15px] font-semibold text-plum-900">What happened is not your fault.</p>
+                <p className="mt-1 text-[13px] text-plum-900/80">You decide what to share. You can skip any question, pause, or stop at any time, and nothing is sent until you give consent at the end.</p>
+              </div>
+              <div className="mt-3"><Notice>Pilot: your report is encrypted on submission and only the institution you choose can open it. Partner institutions are being onboarded.</Notice></div>
               <div className="mt-6">
                 <PageTitle title="Tell us what kind of support you may need." text="Answering these questions is completely voluntary. You do not need to know the exact legal terms, and you may select more than one option or skip this step." />
               </div>
@@ -148,6 +155,7 @@ export function GuidedReport() {
                   </div>
                 </div>
               </section>
+              <div className="mt-5"><WhoHurtYou /></div>
               {footerRow(<>{skip}{next()}</>)}
             </div>
           )}
@@ -250,6 +258,11 @@ export function GuidedReport() {
                   <ReviewSection title="Receiving Institution" onEdit={() => go(4)}>
                     {inst ? `${inst.name} — ${inst.region}` : "Not selected"}
                   </ReviewSection>
+                  {blocked.size > 0 && (
+                    <ReviewSection title="Never Sent To (your safety)" onEdit={() => go(1)}>
+                      {[...blocked.keys()].map((s) => getInstitution(s)?.name ?? s).join(", ")}
+                    </ReviewSection>
+                  )}
                 </div>
                 <aside className={card}>
                   <h2 className="font-semibold">Sharing Summary</h2>

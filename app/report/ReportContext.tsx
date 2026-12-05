@@ -31,6 +31,10 @@ export type Draft = {
   story: string;
   supports: SupportId[];
   institution: string | null;
+  /** Who hurt her (optional); see lib/report perpetratorRelationships. */
+  relationship: string;
+  /** Institutions the person is connected to: never receive her report. */
+  avoid: string[];
 };
 
 const emptyDraft: Draft = {
@@ -44,6 +48,8 @@ const emptyDraft: Draft = {
   story: "",
   supports: [],
   institution: null,
+  relationship: "",
+  avoid: [],
 };
 
 /** Size limits per kind, in bytes. */
@@ -161,6 +167,8 @@ export function ReportProvider({ children }: { children: ReactNode }) {
           narrative: draft.story.trim() || null,
           needs: supportsToApi(draft.supports),
           preferred_language: document.documentElement.lang === "am" ? "am" : "en",
+          perpetrator_relationship: draft.relationship || null,
+          avoid_institutions: draft.avoid,
         },
         files: attachments.map(({ url, name, mime, include }) => ({ url, name, mime, include })),
       },

@@ -310,6 +310,7 @@ function Withdraw({ r }: { r: Referral }) {
   const router = useRouter();
   const { patch } = useReferrals();
   const [reason, setReason] = useState(reasons[0]);
+  const [other, setOther] = useState("");
   return (
     <div className="mx-auto max-w-2xl px-6 py-12">
       <section className={card}>
@@ -330,13 +331,21 @@ function Withdraw({ r }: { r: Referral }) {
             <ChevronDown width={14} height={14} className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-muted" />
           </span>
         </label>
+        {reason === "Other" && (
+          <label className="mt-3 block">
+            <span className="text-[12px] font-semibold">Tell us more (optional)</span>
+            <input value={other} onChange={(e) => setOther(e.target.value)} maxLength={120} autoComplete="off" className="mt-1.5 w-full rounded-md border border-lilac-200 bg-lilac-50 px-3 py-2.5 text-[13px] focus:border-plum-600 focus:outline-none" />
+          </label>
+        )}
         {r.stage === 0 && <p className="mt-3 text-[12px] text-muted">Note: withdrawal cannot automatically erase records an institution has already received.</p>}
         <div className="mt-5 flex justify-between gap-3 border-t border-lilac-200 pt-5">
           <Link href="/track/status" className={btn.secondary}>Keep Request</Link>
           <button
             onClick={() => {
               const now = Date.now();
-              patch(r.ref, (x) => ({ ...x, withdrawnAt: now, withdrawReason: reason }));
+              // "Other" text is sent as the reason; if it is her danger word, the backend keeps help going quietly.
+              const why = reason === "Other" && other.trim() ? other.trim() : reason;
+              patch(r.ref, (x) => ({ ...x, withdrawnAt: now, withdrawReason: why }));
               router.push("/track/withdrawn");
             }}
             className={btn.danger}
